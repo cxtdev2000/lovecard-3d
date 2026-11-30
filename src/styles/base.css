@@ -256,3 +256,8 @@ p {
   opacity: 1;
   transform: none;
 }
+
+/* Netlify's injected badge; index.html already stops it, this catches a renamed or late frame. */
+iframe[id^="nl-badge"] {
+  display: none !important;
+}
