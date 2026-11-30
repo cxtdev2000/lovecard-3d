@@ -9,8 +9,13 @@ export type Person = {
   name: string;
   fullName: string;
   role: string;
-  /** Parents shown on the back of the flip card; leave empty to hide. */
+  /**
+   * Parents, one per line (e.g. "Ông Cấn Văn A", "Bà Nguyễn Thị B"). Shown in the 3D invitation's
+   * family header and on the back of the flip card; leave empty on both sides to hide them.
+   */
   parents: string[];
+  /** The family's home town printed under the parents, e.g. "Hải Phòng". */
+  home?: string;
   bio: string;
   photo: string;
   phone?: string;
@@ -48,7 +53,7 @@ export const wedding = {
     name: "Xuân Tùng",
     fullName: "Cấn Xuân Tùng",
     role: "Chú rể",
-    parents: [],
+    parents: ["Ông Cấn Văn Sến", "Bà Nguyễn Thị Dung"],
     bio: "Người con trai luôn tin rằng hạnh phúc là được nắm tay một người thật lâu.",
     photo: "/photos/couple-12",
     phone: "0348889995",
@@ -59,7 +64,7 @@ export const wedding = {
     name: "Phương Anh",
     fullName: "Trần Thị Phương Anh",
     role: "Cô dâu",
-    parents: [],
+    parents: ["Ông Trần Phương Sửu", "Bà Nguyễn Thị Tơ"],
     bio: "Cô gái thích hoa, thích nắng và thích mỗi ngày được bình yên bên anh.",
     photo: "/photos/couple-13",
     bank: { name: "Techcombank", number: "1312228888", owner: "CAN XUAN TUNG" },

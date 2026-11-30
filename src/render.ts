@@ -115,10 +115,12 @@ function monthGrid() {
 function foldStage() {
   const party = w.events.find((e) => e.start === w.date) ?? w.events[w.events.length - 1];
   const when = dateParts(party.start);
-  const families = [w.groom, w.bride].some((p) => p.parents.length)
-    ? `<div class="fold-families">${([["Nhà trai", w.groom], ["Nhà gái", w.bride]] as const)
-        .map(([side, p]) => `<p><small>${side}</small>${p.parents.map(esc).join("<br>")}</p>`)
-        .join("")}</div>`
+  // Traditional header: both families side by side, a 囍 seal between them.
+  const hasFamilies = [w.groom, w.bride].some((p) => p.parents.length);
+  const family = (side: string, p: Person) =>
+    `<div class="fold-family"><small>${side}</small>${p.parents.map((n) => `<b>${esc(n)}</b>`).join("")}${p.home ? `<i>${esc(p.home)}</i>` : ""}</div>`;
+  const families = hasFamilies
+    ? `<div class="fold-families">${family("Nhà trai", w.groom)}<span class="fold-hy">囍</span>${family("Nhà gái", w.bride)}</div>`
     : "";
   const shade = `<i class="fold-shade"></i>`;
   return `
@@ -127,11 +129,11 @@ function foldStage() {
           ${heroTwinkles}
           <div class="fold-sway"><div class="fold-card" aria-hidden="true">
             <div class="fold-panel fold-b">
-              <div class="face fold-main">
+              <div class="face fold-main${hasFamilies ? " has-families" : ""}">
                 ${families}
-                <span class="fold-mono">${esc(w.initials)}</span>
+                ${hasFamilies ? "" : `<span class="fold-mono">${esc(w.initials)}</span>`}
                 <p class="script">Trân trọng báo tin</p>
-                <p class="fold-caps">Lễ thành hôn của</p>
+                <p class="fold-caps">Lễ thành hôn của${hasFamilies ? " con chúng tôi" : ""}</p>
                 <p class="fold-person"><small>${esc(w.groom.role)}</small>${esc(w.groom.fullName)}</p>
                 <p class="fold-amp script">&amp;</p>
                 <p class="fold-person"><small>${esc(w.bride.role)}</small>${esc(w.bride.fullName)}</p>
@@ -394,7 +396,7 @@ function gift() {
   return `
   <section class="section gift" id="gift">
     ${secHead("Hộp mừng cưới", "Gửi yêu thương")}
-    <p class="lead" data-reveal>Sự hiện diện của bạn là món quà quý giá nhất. Nếu muốn gửi thêm lời chúc, bạn có thể mở hộp quà bên dưới.</p>
+    <p class="lead" data-reveal>Sự hiện diện của bạn là món quà quý giá nhất. Nếu muốn gửi thêm lời chúc, bạn có thể gửi qua hộp quà bên dưới.</p>
     <button class="giftbox" id="giftbox" type="button" aria-expanded="false" aria-controls="bank-cards" data-reveal>
       <span class="gb-scene">
         <span class="gb-lid"><span class="gb-bow"></span></span>
