@@ -1,6 +1,6 @@
 import { del, put } from "@vercel/blob";
-import { SETTINGS_PATH, readSettings } from "./settings";
-import { listReplyPaths, readReply, type Reply } from "./wishes";
+import { SETTINGS_PATH, readSettings } from "./settings.js";
+import { listReplyPaths, readReply, type Reply } from "./wishes.js";
 
 /**
  * Admin API behind /manage. Login checks ADMIN_USER (default "admin") / ADMIN_PASSWORD from the
