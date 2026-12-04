@@ -32,13 +32,22 @@ initEnvelope(() => {
 });
 initCountdown();
 initFoldCard();
-initFlipCards();
-initGallery();
-initGift();
-initRsvp();
-initCalendar();
-initLoveThread();
 initReveal();
-initTilt();
 initPauseOffscreen();
-initThemePicker();
+
+// The envelope covers the card until the guest taps it, so the rest can wait until the first
+// paint is done instead of competing with it.
+const idle = window.requestIdleCallback ?? ((fn: () => void) => window.setTimeout(fn, 200));
+idle(
+  () => {
+    initFlipCards();
+    initGallery();
+    initGift();
+    initRsvp();
+    initCalendar();
+    initLoveThread();
+    initTilt();
+    initThemePicker();
+  },
+  { timeout: 1500 },
+);
