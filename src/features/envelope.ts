@@ -1,14 +1,15 @@
 import { $, $$ } from "../lib/dom";
+import { guestName } from "../lib/guest";
 import { getTier } from "../lib/perf";
 import { sparkleBurst } from "./sparkle-burst";
 
 /**
- * Fills the guest name from `?to=` (e.g. ?to=Anh%20Minh) so each link can be personalised:
- * on the envelope and on the invitation's guest line (`[data-guest]`).
+ * Fills the guest name of a named link (made on /invite) on the envelope and on the invitation's
+ * guest line (`[data-guest]`).
  */
 function personalise() {
-  const to = new URLSearchParams(location.search).get("to")?.trim();
-  if (to) for (const el of [$("#guest-name"), ...$$("[data-guest]")]) el.textContent = to.slice(0, 60);
+  const to = guestName();
+  if (to) for (const el of [$("#guest-name"), ...$$("[data-guest]")]) el.textContent = to;
 }
 
 /** Opening sequence: flap swings open in 3D → letter rises → the whole intro dissolves into the card. */

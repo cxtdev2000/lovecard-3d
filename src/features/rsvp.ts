@@ -1,5 +1,6 @@
 import { wedding } from "../config/wedding";
 import { $ } from "../lib/dom";
+import { guestName } from "../lib/guest";
 import { copyText, toast } from "../lib/toast";
 import { sendWish } from "./wishes";
 
@@ -13,6 +14,8 @@ export function initRsvp() {
   const form = $<HTMLFormElement>("#rsvp-form");
   const error = $(".form-error", form);
   const phone = wedding.groom.phone ?? "";
+  // A named invitation already knows who is answering.
+  form.querySelector<HTMLInputElement>("[name=name]")!.value = guestName();
 
   // The head count only matters for guests who may come.
   const guestsField = $("[data-guests]", form);

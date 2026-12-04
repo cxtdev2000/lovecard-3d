@@ -7,10 +7,10 @@ import { get, list, put } from "@vercel/blob";
  */
 
 type Attend = "yes" | "maybe" | "no";
-type Reply = { id: string; name: string; attend: Attend; guests: number; wish: string; at: string };
+export type Reply = { id: string; name: string; attend: Attend; guests: number; wish: string; at: string };
 export type PublicWish = Pick<Reply, "id" | "name" | "attend" | "wish" | "at">;
 
-const PREFIX = "rsvp/";
+export const PREFIX = "rsvp/";
 const MAX_SHOWN = 300;
 const ATTENDS: Attend[] = ["yes", "maybe", "no"];
 
@@ -28,7 +28,7 @@ const clean = (v: unknown, max: number) =>
     .trim()
     .slice(0, max);
 
-async function readReply(pathname: string): Promise<Reply | null> {
+export async function readReply(pathname: string): Promise<Reply | null> {
   const res = await get(pathname, { access: "private" });
   if (!res?.stream) return null;
   try {
@@ -38,7 +38,8 @@ async function readReply(pathname: string): Promise<Reply | null> {
   }
 }
 
-export async function GET() {
+/** Every reply blob, newest first (pathnames start with the timestamp). */
+export async function listReplyPaths() {
   const pathnames: string[] = [];
   let cursor: string | undefined;
   do {
@@ -46,9 +47,11 @@ export async function GET() {
     pathnames.push(...page.blobs.map((b) => b.pathname));
     cursor = page.hasMore ? page.cursor : undefined;
   } while (cursor);
+  return pathnames.sort().reverse();
+}
 
-  // Pathnames start with the timestamp, so a reverse sort is newest first.
-  pathnames.sort().reverse();
+export async function GET() {
+  const pathnames = await listReplyPaths();
   const replies = await Promise.all(pathnames.slice(0, MAX_SHOWN * 2).map(readReply));
   const wishes: PublicWish[] = replies
     .filter((r): r is Reply => !!r?.wish)

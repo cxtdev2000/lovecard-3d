@@ -7,7 +7,16 @@
     {
       "source": "/photos/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, s-maxage=31536000, stale-while-revalidate=86400" }]
+    },
+    {
+      "source": "/(invite|manage)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ],
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/m/:name", "destination": "/api/invite?to=:name" },
+    { "source": "/invite", "destination": "/invite.html" },
+    { "source": "/manage", "destination": "/manage.html" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
 }

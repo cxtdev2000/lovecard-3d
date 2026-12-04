@@ -18,40 +18,47 @@ import { measureDrawPaths } from "./lib/ornaments";
 import { initPauseOffscreen } from "./lib/pause-offscreen";
 import { applyTierClass } from "./lib/perf";
 import { initReveal } from "./lib/reveal";
+import { applySettings } from "./lib/settings";
 import { initTilt } from "./lib/tilt";
 import { render } from "./render";
 
-applyTierClass();
-bootTheme();
-render($("#app"));
-measureDrawPaths();
+// Settings saved on /manage replace parts of the built-in config, so they load before the first render.
+async function boot() {
+  await applySettings();
+  applyTierClass();
+  bootTheme();
+  render($("#app"));
+  measureDrawPaths();
 
-const music = initMusic();
-const petals = initPetals();
-initEnvelope(() => {
-  music.start();
-  petals.start();
-});
-initCountdown();
-initFoldCard();
-initReveal();
-initPauseOffscreen();
+  const music = initMusic();
+  const petals = initPetals();
+  initEnvelope(() => {
+    music.start();
+    petals.start();
+  });
+  initCountdown();
+  initFoldCard();
+  initReveal();
+  initPauseOffscreen();
 
-// The envelope covers the card until the guest taps it, so the rest can wait until the first
-// paint is done instead of competing with it.
-const idle = window.requestIdleCallback ?? ((fn: () => void) => window.setTimeout(fn, 200));
-idle(
-  () => {
-    initFlipCards();
-    initGallery();
-    initGift();
-    initRsvp();
-    initWishes();
-    initCalendar();
-    initLoveThread();
-    initTilt();
-    initThemePicker();
-    initAutoScroll();
-  },
-  { timeout: 1500 },
-);
+  // The envelope covers the card until the guest taps it, so the rest can wait until the first
+  // paint is done instead of competing with it.
+  const idle = window.requestIdleCallback ?? ((fn: () => void) => window.setTimeout(fn, 200));
+  idle(
+    () => {
+      initFlipCards();
+      initGallery();
+      initGift();
+      initRsvp();
+      initWishes();
+      initCalendar();
+      initLoveThread();
+      initTilt();
+      initThemePicker();
+      initAutoScroll();
+    },
+    { timeout: 1500 },
+  );
+}
+
+boot();

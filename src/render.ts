@@ -44,7 +44,8 @@ const secHead = (eyebrow: string, title: string) => `
     <span class="divider" aria-hidden="true">${heart}</span>
   </header>`;
 
-const main = dateParts(w.date);
+/** Main date parts; set at render time, after settings from /manage are merged into the config. */
+let main = dateParts(w.date);
 
 function intro() {
   return `
@@ -509,6 +510,7 @@ function overlays() {
 }
 
 export function render(root: HTMLElement) {
+  main = dateParts(w.date);
   root.innerHTML = `
     ${intro()}
     <main class="card" id="card" inert>

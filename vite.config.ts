@@ -20,5 +20,10 @@ export default defineConfig({
           .replaceAll("__HERO_IMAGE__", wedding.heroPhoto),
     },
   ],
-  build: { target: "es2020", cssTarget: "safari14" },
+  build: {
+    target: "es2020",
+    cssTarget: "safari14",
+    // Extra pages: /invite makes a named link per guest, /manage is the couple's admin.
+    rollupOptions: { input: { main: "index.html", invite: "invite.html", manage: "manage.html" } },
+  },
 });
