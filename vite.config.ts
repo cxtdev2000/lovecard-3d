@@ -15,7 +15,8 @@ export default defineConfig({
         html
           .replaceAll("__TITLE__", esc(wedding.title))
           .replaceAll("__DESCRIPTION__", esc(wedding.description))
-          .replaceAll("__OG_IMAGE__", `${SITE_URL}${wedding.heroPhoto}.webp`)
+          .replaceAll("__OG_IMAGE__", `${SITE_URL}/og-share.jpg`)
+          .replaceAll("__SITE_URL__", SITE_URL)
           .replaceAll("__HERO_IMAGE__", wedding.heroPhoto),
     },
   ],
