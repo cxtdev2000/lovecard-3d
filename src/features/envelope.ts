@@ -12,6 +12,7 @@ function personalise() {
   if (!to) return;
   for (const el of [$("#guest-name"), ...$$("[data-guest]")]) el.textContent = to;
   for (const el of $$<HTMLElement>("[data-guest-line]")) el.hidden = false;
+  $(".env-to")?.classList.toggle("long", to.length > 18);
 }
 
 /** Opening sequence: flap swings open in 3D → letter rises → the whole intro dissolves into the card. */

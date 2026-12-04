@@ -53,7 +53,6 @@ function intro() {
     <span class="medallion" data-draw aria-hidden="true">${medallion}</span>
     ${ornament("orn-tl")}${ornament("orn-br")}
     <div class="intro-inner">
-      <p class="intro-guest">Trân trọng kính mời<strong id="guest-name">Quý khách</strong></p>
       <button class="envelope" id="envelope" type="button" aria-label="Mở thiệp cưới">
         <span class="env-back"></span>
         <span class="env-letter">
@@ -66,6 +65,7 @@ function intro() {
         <span class="env-pocket"></span>
         <span class="env-flap"></span>
         <span class="env-seal">${esc(w.initials)}</span>
+        <span class="env-to">Kính gửi<strong id="guest-name">Quý khách</strong></span>
       </button>
       <p class="intro-hint">Chạm để mở thiệp</p>
     </div>

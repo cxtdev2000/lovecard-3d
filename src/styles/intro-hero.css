@@ -21,26 +21,6 @@
   transition: transform 0.9s var(--ease-out);
 }
 
-.intro-guest {
-  text-align: center;
-  font-family: var(--f-serif);
-  font-size: 13px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.intro-guest strong {
-  display: block;
-  margin-top: 6px;
-  font-family: var(--f-script);
-  font-size: clamp(30px, 7vw, 44px);
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--wine);
-}
-
 /* The envelope is flat (no preserve-3d) so z-index layering stays predictable;
    each moving part carries its own perspective() instead. */
 .envelope {
@@ -158,6 +138,44 @@
     opacity 0.3s;
 }
 
+/* The guest's name, written on the front of the envelope below the seal like an address. */
+.env-to {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: calc(54% + clamp(56px, 16vw, 72px) / 2 + 4px);
+  bottom: 5%;
+  z-index: 5;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  font-family: var(--f-serif);
+  font-size: clamp(9px, 2.6vw, 11px);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(var(--wine-rgb), 0.7);
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.env-to strong {
+  max-width: 100%;
+  font-family: var(--f-script);
+  font-size: clamp(20px, 6vw, 28px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--wine);
+  overflow-wrap: anywhere;
+}
+
+/* Long names ("Chị Lan & gia đình nhà bác Hùng") step down so they still fit on two lines. */
+.env-to.long strong {
+  font-size: clamp(15px, 4.4vw, 20px);
+}
+
 .intro-hint {
   font-size: 13px;
   letter-spacing: 0.14em;
@@ -180,7 +198,7 @@
   transform: translate3d(0, -52%, 0);
 }
 .intro.opening .intro-hint,
-.intro.opening .intro-guest {
+.intro.opening .env-to {
   opacity: 0;
   transition: opacity 0.4s;
 }
