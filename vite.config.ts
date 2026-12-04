@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import { wedding } from "./src/config/wedding.ts";
 
 /** Public origin, so share previews (Zalo, Facebook) get an absolute og:image URL. */
-const SITE_URL = "https://wedding.maverick.io.vn";
+const SITE_URL = "https://tungvaphuonganh.love";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
