@@ -1,4 +1,5 @@
 import "./styles/main.css";
+import { initAutoScroll } from "./features/auto-scroll";
 import { initCalendar } from "./features/calendar";
 import { initCountdown } from "./features/countdown";
 import { initEnvelope } from "./features/envelope";
@@ -50,6 +51,7 @@ idle(
     initLoveThread();
     initTilt();
     initThemePicker();
+    initAutoScroll();
   },
   { timeout: 1500 },
 );
