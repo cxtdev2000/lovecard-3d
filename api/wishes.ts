@@ -1,9 +1,10 @@
-import { get, list, put } from "@vercel/blob";
+import { PutCommand, QueryCommand } from "@aws-sdk/lib-dynamodb";
+import { TABLE, db } from "./db.js";
 
 /**
- * Guest book behind the RSVP form. Every reply is one private blob (`rsvp/<time>-<id>.json`), so
- * concurrent guests never overwrite each other and the couple can browse the full replies (head
- * count included) in the Vercel Blob dashboard. GET only exposes name, wish and attendance.
+ * Guest book behind the RSVP form. Every reply is one DynamoDB item (pk "reply", sk
+ * `rsvp/<time>-<id>.json`), so concurrent guests never overwrite each other; /manage shows the full
+ * replies (head count included). GET only exposes name, wish and attendance.
  */
 
 type Attend = "yes" | "maybe" | "no";
@@ -28,37 +29,36 @@ const clean = (v: unknown, max: number) =>
     .trim()
     .slice(0, max);
 
-export async function readReply(pathname: string): Promise<Reply | null> {
-  const res = await get(pathname, { access: "private" });
-  if (!res?.stream) return null;
-  try {
-    return JSON.parse(await new Response(res.stream).text()) as Reply;
-  } catch {
-    return null;
-  }
-}
+export const REPLY_PK = "reply";
 
-/** Every reply blob, newest first (pathnames start with the timestamp). */
-export async function listReplyPaths() {
-  const pathnames: string[] = [];
-  let cursor: string | undefined;
+/** Every reply with its sort key (`path`, the id /manage deletes by), newest first. */
+export async function allReplies(limit = Infinity) {
+  const out: (Reply & { path: string })[] = [];
+  let start: Record<string, unknown> | undefined;
   do {
-    const page = await list({ prefix: PREFIX, cursor, limit: 1000 });
-    pathnames.push(...page.blobs.map((b) => b.pathname));
-    cursor = page.hasMore ? page.cursor : undefined;
-  } while (cursor);
-  return pathnames.sort().reverse();
+    const page = await db.send(
+      new QueryCommand({
+        TableName: TABLE,
+        KeyConditionExpression: "pk = :pk",
+        ExpressionAttributeValues: { ":pk": REPLY_PK },
+        ScanIndexForward: false,
+        ExclusiveStartKey: start,
+      }),
+    );
+    for (const { pk: _, sk, ...reply } of page.Items ?? []) out.push({ ...(reply as Reply), path: sk as string });
+    start = page.LastEvaluatedKey;
+  } while (start && out.length < limit);
+  return out;
 }
 
 export async function GET() {
-  const pathnames = await listReplyPaths();
-  const replies = await Promise.all(pathnames.slice(0, MAX_SHOWN * 2).map(readReply));
+  const replies = await allReplies(MAX_SHOWN * 2);
   const wishes: PublicWish[] = replies
-    .filter((r): r is Reply => !!r?.wish)
+    .filter((r) => !!r.wish)
     .slice(0, MAX_SHOWN)
     .map(({ id, name, attend, wish, at }) => ({ id, name, attend, wish, at }));
 
-  // A short edge cache keeps a busy wedding day from re-reading every blob on each visit.
+  // A short edge cache keeps a busy wedding day from re-reading the table on each visit.
   return json({ wishes }, 200, "public, max-age=0, s-maxage=15, stale-while-revalidate=60");
 }
 
@@ -80,11 +80,8 @@ export async function POST(request: Request) {
   const at = new Date().toISOString();
   const id = crypto.randomUUID().slice(0, 8);
   const reply: Reply = { id, name, attend, guests: attend === "no" ? 0 : guests, wish: clean(body.wish, 300), at };
-  await put(`${PREFIX}${at.replace(/[:.]/g, "-")}-${id}.json`, JSON.stringify(reply), {
-    access: "private",
-    contentType: "application/json",
-    addRandomSuffix: false,
-  });
+  const sk = `${PREFIX}${at.replace(/[:.]/g, "-")}-${id}.json`;
+  await db.send(new PutCommand({ TableName: TABLE, Item: { pk: REPLY_PK, sk, ...reply } }));
   const { guests: _, ...shown } = reply;
   return json({ ok: true, wish: shown satisfies PublicWish }, 201);
 }

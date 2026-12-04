@@ -7,7 +7,7 @@ import { sendWish } from "./wishes";
 type Attend = "yes" | "maybe" | "no";
 
 /**
- * The RSVP is stored by `/api/wishes` (the couple reads full replies in Vercel Blob) and its wish
+ * The RSVP is stored by `/api/wishes` (the couple reads full replies on /manage) and its wish
  * joins the public guest book; "Gửi qua Zalo" still pastes the same text to the host's phone.
  */
 export function initRsvp() {

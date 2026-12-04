@@ -1,6 +1,7 @@
-import { del, put } from "@vercel/blob";
-import { SETTINGS_PATH, readSettings } from "./settings.js";
-import { listReplyPaths, readReply, type Reply } from "./wishes.js";
+import { BatchWriteCommand, PutCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
+import { TABLE, db } from "./db.js";
+import { SETTINGS_KEY, readSettings } from "./settings.js";
+import { REPLY_PK, allReplies } from "./wishes.js";
 
 /**
  * Admin API behind /manage. Login checks ADMIN_USER (default "admin") / ADMIN_PASSWORD from the
@@ -46,13 +47,6 @@ async function authed(request: Request) {
 const cookie = (value: string, maxAge: number) =>
   `${COOKIE}=${value}; Path=/api/manage; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Strict`;
 
-/** Every reply with its blob path (the id the admin page deletes by). */
-async function allReplies() {
-  const paths = await listReplyPaths();
-  const replies = await Promise.all(paths.map(async (path) => ({ path, reply: await readReply(path) })));
-  return replies.filter((r): r is { path: string; reply: Reply } => !!r.reply).map(({ path, reply }) => ({ path, ...reply }));
-}
-
 export async function GET(request: Request) {
   if (!(await authed(request))) return json({ error: "Chưa đăng nhập" }, 401);
   const [settings, replies] = await Promise.all([readSettings(), allReplies()]);
@@ -88,7 +82,7 @@ export async function POST(request: Request) {
     if (!settings || typeof settings !== "object" || Array.isArray(settings)) return json({ error: "Thông số không hợp lệ" }, 400);
     const text = JSON.stringify(settings);
     if (text.length > MAX_SETTINGS_BYTES) return json({ error: "Thông số quá lớn" }, 413);
-    await put(SETTINGS_PATH, text, { access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true });
+    await db.send(new PutCommand({ TableName: TABLE, Item: { ...SETTINGS_KEY, data: text } }));
     return json({ ok: true });
   }
 
@@ -96,17 +90,27 @@ export async function POST(request: Request) {
   if (!paths.length) return json({ error: "Chưa chọn lời chúc nào" }, 400);
 
   if (body.action === "deleteReplies") {
-    await del(paths);
+    // BatchWrite takes at most 25 requests per call.
+    for (let i = 0; i < paths.length; i += 25) {
+      const batch = paths.slice(i, i + 25).map((sk) => ({ DeleteRequest: { Key: { pk: REPLY_PK, sk } } }));
+      await db.send(new BatchWriteCommand({ RequestItems: { [TABLE]: batch } }));
+    }
     return json({ ok: true, deleted: paths.length });
   }
   // Hides the wish text but keeps the RSVP (name, attendance, head count).
   if (body.action === "clearWish") {
     await Promise.all(
-      paths.map(async (path) => {
-        const reply = await readReply(path);
-        if (!reply) return;
-        await put(path, JSON.stringify({ ...reply, wish: "" }), { access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true });
-      }),
+      paths.map((sk) =>
+        db.send(
+          new UpdateCommand({
+            TableName: TABLE,
+            Key: { pk: REPLY_PK, sk },
+            UpdateExpression: "SET wish = :empty",
+            ConditionExpression: "attribute_exists(sk)",
+            ExpressionAttributeValues: { ":empty": "" },
+          }),
+        ).catch(() => {}),
+      ),
     );
     return json({ ok: true });
   }
