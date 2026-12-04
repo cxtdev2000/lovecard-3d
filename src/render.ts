@@ -193,6 +193,7 @@ function hero() {
     ${ornament("orn-tr")}${ornament("orn-bl")}
     <div class="hero-grid">
       <div class="hero-text">
+        <p class="hero-guest" data-guest-line hidden>Trân trọng kính mời<strong data-guest>Quý khách</strong></p>
         <p class="eyebrow">Chúng mình sắp cưới</p>
         <h1 class="names">
           <span>${esc(w.groom.name)}</span>

@@ -310,6 +310,32 @@
   animation: beat 1.6s ease-in-out infinite;
 }
 
+/* Named links only: the guest's name above the couple's, on every screen size. */
+.hero-guest {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 14px;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero-guest strong {
+  font-family: var(--f-script);
+  font-size: clamp(30px, 7vw, 44px);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.25;
+  text-transform: none;
+  color: var(--wine);
+  overflow-wrap: anywhere;
+}
+
+.hero-guest[hidden] {
+  display: none;
+}
+
 .eyebrow {
   font-size: 12px;
   letter-spacing: 0.34em;
@@ -456,6 +482,9 @@
 }
 .card.shown .hero-text > :nth-child(4) {
   animation-delay: 0.75s;
+}
+.card.shown .hero-text > :nth-child(5) {
+  animation-delay: 0.9s;
 }
 
 @media (min-width: 900px) {

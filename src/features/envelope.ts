@@ -4,12 +4,14 @@ import { getTier } from "../lib/perf";
 import { sparkleBurst } from "./sparkle-burst";
 
 /**
- * Fills the guest name of a named link (made on /invite) on the envelope and on the invitation's
- * guest line (`[data-guest]`).
+ * Fills the guest name of a named link (made on /invite) on the envelope, the hero greeting
+ * (`[data-guest-line]`, shown only for named links) and the invitation's guest line (`[data-guest]`).
  */
 function personalise() {
   const to = guestName();
-  if (to) for (const el of [$("#guest-name"), ...$$("[data-guest]")]) el.textContent = to;
+  if (!to) return;
+  for (const el of [$("#guest-name"), ...$$("[data-guest]")]) el.textContent = to;
+  for (const el of $$<HTMLElement>("[data-guest-line]")) el.hidden = false;
 }
 
 /** Opening sequence: flap swings open in 3D → letter rises → the whole intro dissolves into the card. */
