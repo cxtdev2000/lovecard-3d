@@ -41,7 +41,7 @@ export const wedding = {
   /** Main moment used by the countdown and the hero date. */
   date: "2027-01-17T11:00:00+07:00",
   lunarDate: "Tức ngày 10 tháng 12 năm Bính Ngọ",
-  heroPhoto: "/photos/couple-15",
+  heroPhoto: "/photos/wedding-04",
   quote: "Yêu nhau không phải là nhìn nhau, mà là cùng nhau nhìn về một hướng.",
   /** Default colour theme (see `config/themes.ts`); a guest link can override it with `?theme=<id>`. */
   theme: "hong-do" satisfies ThemeId as ThemeId,
@@ -56,7 +56,7 @@ export const wedding = {
     parents: ["Ông Cấn Văn Sến", "Bà Nguyễn Thị Dung"],
     home: "An Biên, Hải Phòng",
     bio: "Người con trai luôn tin rằng hạnh phúc là được nắm tay một người thật lâu.",
-    photo: "/photos/couple-12",
+    photo: "/photos/wedding-03",
     phone: "0348889995",
     bank: { name: "Techcombank", number: "1312228888", owner: "CAN XUAN TUNG" },
   } satisfies Person,
@@ -68,7 +68,7 @@ export const wedding = {
     parents: ["Ông Trần Phương Sửu", "Bà Nguyễn Thị Tơ"],
     home: "An Đồng, Hải Phòng",
     bio: "Cô gái thích hoa, thích nắng và thích mỗi ngày được bình yên bên anh.",
-    photo: "/photos/couple-13",
+    photo: "/photos/wedding-06",
     bank: { name: "Techcombank", number: "1312228888", owner: "CAN XUAN TUNG" },
   } satisfies Person,
 
@@ -99,7 +99,7 @@ export const wedding = {
 
   /** Scrapbook invitation under the countdown: a polaroid, the date card and a hand-written letter. */
   letter: {
-    photo: "/photos/couple-02",
+    photo: "/photos/wedding-10",
     paragraphs: [
       "Chúng mình rất vui và háo hức khi sắp được chia sẻ ngày hạnh phúc nhất của cuộc đời với những người thân yêu, bạn bè và đồng nghiệp.",
       "Vì thời gian có hạn nên chúng mình chưa thể đến mời trực tiếp từng người. Mong tấm thiệp nhỏ này thay lời mời chân thành nhất gửi đến bạn — người đã luôn đồng hành cùng chúng mình.",
@@ -111,32 +111,36 @@ export const wedding = {
     {
       title: "Lần đầu gặp gỡ",
       text: "Một buổi chiều rất bình thường, bỗng trở thành ngày đáng nhớ nhất khi hai ánh mắt chạm nhau.",
-      photo: "/photos/couple-01",
+      photo: "/photos/wedding-07",
     },
     {
       title: "Những chuyến đi",
       text: "Cùng nhau đi qua biển, qua phố, qua những bữa ăn giản dị — và nhận ra nơi nào có nhau là nhà.",
-      photo: "/photos/couple-03",
+      photo: "/photos/wedding-13",
     },
     {
       title: "Lời hứa trọn đời",
       text: "Và rồi, chúng mình quyết định viết tiếp câu chuyện này bằng hai chữ: mãi mãi.",
-      photo: "/photos/couple-14",
+      photo: "/photos/wedding-17",
     },
   ] satisfies StoryItem[],
 
   /** Photo bases; each has `<base>.webp` (full) and `<base>-sm.webp` (480px wide). */
   gallery: [
-    "/photos/couple-15",
-    "/photos/couple-01",
-    "/photos/couple-02",
-    "/photos/couple-04",
-    "/photos/couple-06",
-    "/photos/couple-07",
-    "/photos/couple-08",
-    "/photos/couple-14",
-    "/photos/couple-05",
-    "/photos/couple-09",
+    "/photos/wedding-04",
+    "/photos/wedding-01",
+    "/photos/wedding-02",
+    "/photos/wedding-05",
+    "/photos/wedding-08",
+    "/photos/wedding-09",
+    "/photos/wedding-11",
+    "/photos/wedding-12",
+    "/photos/wedding-14",
+    "/photos/wedding-15",
+    "/photos/wedding-16",
+    "/photos/wedding-19",
+    "/photos/wedding-20",
+    "/photos/wedding-18",
   ],
 };
 
