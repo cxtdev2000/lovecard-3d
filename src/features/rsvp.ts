@@ -1,12 +1,13 @@
 import { wedding } from "../config/wedding";
 import { $ } from "../lib/dom";
 import { copyText, toast } from "../lib/toast";
+import { sendWish } from "./wishes";
 
 type Attend = "yes" | "maybe" | "no";
 
 /**
- * There is no server: the RSVP is sent as a pre-filled SMS (or pasted into Zalo)
- * to the host's phone, so replies land straight in the couple's inbox.
+ * The RSVP is stored by `/api/wishes` (the couple reads full replies in Vercel Blob) and its wish
+ * joins the public guest book; "Gửi qua Zalo" still pastes the same text to the host's phone.
  */
 export function initRsvp() {
   const form = $<HTMLFormElement>("#rsvp-form");
@@ -47,13 +48,25 @@ export function initRsvp() {
       .join("\n");
   };
 
-  form.addEventListener("submit", (ev) => {
+  const send = $<HTMLButtonElement>("[data-send]", form);
+  form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
-    const msg = compose();
-    if (!msg) return;
-    // `?&body=` is understood by both iOS and Android messaging apps.
-    location.href = `sms:${phone}?&body=${encodeURIComponent(msg)}`;
-    toast("Cảm ơn bạn đã phản hồi!");
+    if (!compose() || send.disabled) return;
+    const payload = Object.fromEntries(Array.from(new FormData(form), ([k, v]) => [k, String(v)]));
+    send.disabled = true;
+    send.textContent = "Đang gửi…";
+    try {
+      const wish = await sendWish(payload, send);
+      form.querySelector<HTMLTextAreaElement>("[name=wish]")!.value = "";
+      toast(wish.wish ? "Lời chúc của bạn đã bay vào sổ lưu bút 💌" : "Cảm ơn bạn đã phản hồi!");
+    } catch (e) {
+      // A TypeError is a network failure whose browser message means nothing to guests.
+      error.textContent = e instanceof Error && !(e instanceof TypeError) ? e.message : "Chưa gửi được, bạn thử lại nhé!";
+      error.hidden = false;
+    } finally {
+      send.disabled = false;
+      send.textContent = "Gửi lời chúc";
+    }
   });
 
   $("[data-zalo]", form).addEventListener("click", async () => {

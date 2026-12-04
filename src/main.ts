@@ -10,6 +10,7 @@ import { initLoveThread } from "./features/love-thread";
 import { initMusic } from "./features/music";
 import { initPetals } from "./features/petals";
 import { initRsvp } from "./features/rsvp";
+import { initWishes } from "./features/wishes";
 import { bootTheme, initThemePicker } from "./features/theme";
 import { $ } from "./lib/dom";
 import { measureDrawPaths } from "./lib/ornaments";
@@ -44,6 +45,7 @@ idle(
     initGallery();
     initGift();
     initRsvp();
+    initWishes();
     initCalendar();
     initLoveThread();
     initTilt();

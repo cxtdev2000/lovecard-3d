@@ -1,0 +1,345 @@
+/*
+ * Guest book under the RSVP form (features/wishes.ts): taped paper notes drifting on two rows in
+ * opposite directions, a still cluster for a handful of notes, and a grid when expanded.
+ */
+
+/* Honeypot: off-screen rather than display:none, which some bots skip. */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-note {
+  margin: -6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.wishes {
+  margin-top: clamp(48px, 9vw, 88px);
+}
+
+.wishes-head {
+  text-align: center;
+  margin-bottom: clamp(22px, 4vw, 34px);
+}
+
+.wishes-head h3 {
+  margin: 2px 0 12px;
+  font-family: var(--f-serif);
+  font-size: clamp(22px, 4.6vw, 30px);
+  font-weight: 500;
+  color: var(--wine);
+}
+
+.wish-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--blush);
+  color: var(--wine);
+  font-size: 14px;
+}
+
+.wish-count svg {
+  width: 14px;
+  height: 14px;
+  fill: var(--rose-deep);
+}
+
+.wish-count b {
+  font-weight: 600;
+}
+
+/* ---------- Wall layouts ---------- */
+
+.wish-wall {
+  --note-w: clamp(230px, 64vw, 290px);
+}
+
+.wish-wall.is-empty {
+  display: grid;
+  place-items: center;
+  min-height: 140px;
+}
+
+.wish-empty {
+  margin: 0;
+  padding: 22px 28px;
+  border: 1.5px dashed var(--gold-soft);
+  border-radius: var(--radius);
+  font-family: var(--f-serif);
+  font-style: italic;
+  color: var(--muted);
+  text-align: center;
+}
+
+.wish-wall.is-cluster,
+.wish-wall.is-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 26px 20px;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px 0;
+}
+
+/* Bleeds across the section padding so notes glide in from the screen edges. */
+.wish-wall.is-marquee {
+  display: grid;
+  gap: 22px;
+  margin-inline: calc(-1 * clamp(16px, 4vw, 32px));
+  padding: 16px 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.wish-track,
+.wish-dupe {
+  display: flex;
+  gap: 22px;
+  width: max-content;
+}
+
+.wish-track {
+  padding-inline: 11px;
+  animation: wish-drift var(--dur, 40s) linear infinite;
+}
+
+.wish-row.reverse .wish-track {
+  animation-direction: reverse;
+}
+
+.wish-row:hover .wish-track,
+.wish-row:focus-within .wish-track {
+  animation-play-state: paused;
+}
+
+/* The duplicated half makes translating by -50% loop without a seam. */
+@keyframes wish-drift {
+  to {
+    transform: translate3d(calc(-50% - 11px), 0, 0);
+  }
+}
+
+/* ---------- Note ---------- */
+
+.wish-note {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: var(--note-w);
+  min-height: 170px;
+  padding: 26px 20px 16px;
+  border-radius: 6px 6px 18px 6px;
+  background:
+    repeating-linear-gradient(transparent 0 27px, rgba(var(--rose-rgb), 0.12) 27px 28px) 0 22px / 100% calc(100% - 60px) no-repeat,
+    var(--note-bg, var(--paper));
+  box-shadow:
+    0 1px 0 rgba(var(--gold-rgb), 0.25),
+    var(--shadow);
+  transform: rotate(var(--tilt, 0deg));
+  transition:
+    transform 0.4s var(--ease-spring),
+    box-shadow 0.4s var(--ease-out);
+}
+
+.wish-note.tone-1 {
+  --note-bg: #fff4f1;
+}
+
+.wish-note.tone-2 {
+  --note-bg: #fdf7ea;
+}
+
+.wish-note.tone-3 {
+  --note-bg: #f9f1f6;
+}
+
+@media (hover: hover) {
+  .wish-note:hover {
+    transform: rotate(0deg) translateY(-6px) scale(1.03);
+    box-shadow: var(--shadow-lg);
+    z-index: 1;
+  }
+}
+
+.wish-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 82px;
+  height: 24px;
+  transform: translateX(-50%) rotate(calc(var(--tilt, 0deg) * -2));
+  background: rgba(var(--gold-rgb), 0.28);
+  border-left: 2px dotted rgba(255, 255, 255, 0.6);
+  border-right: 2px dotted rgba(255, 255, 255, 0.6);
+  box-shadow: 0 1px 2px rgba(var(--wine-rgb), 0.08);
+}
+
+.wish-note.tone-1 .wish-tape,
+.wish-note.tone-3 .wish-tape {
+  background: rgba(var(--rose-rgb), 0.3);
+}
+
+.wish-text {
+  flex: 1;
+  margin: 0;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 15.5px;
+  line-height: 28px;
+  color: var(--ink);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.wish-text::before {
+  content: "“";
+  margin-right: 2px;
+  font-size: 1.6em;
+  line-height: 0;
+  vertical-align: -0.35em;
+  color: var(--rose);
+}
+
+/* Long wishes are clipped in the moving rows; the expanded grid shows them whole. */
+.is-marquee .wish-text,
+.is-cluster .wish-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+}
+
+.wish-by {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--gold-soft);
+}
+
+.wish-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+  color: #fff;
+  font-family: var(--f-serif);
+  font-size: 16px;
+  box-shadow: 0 0 0 3px rgba(var(--rose-rgb), 0.18);
+}
+
+.tone-2 .wish-avatar {
+  background: linear-gradient(135deg, var(--gold), var(--rose-deep));
+}
+
+.tone-3 .wish-avatar {
+  background: linear-gradient(135deg, var(--rose-deep), var(--wine));
+}
+
+.wish-meta {
+  display: grid;
+  min-width: 0;
+}
+
+.wish-meta b {
+  font-family: var(--f-script);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--wine);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wish-meta small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.wish-own {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--wine);
+  color: #fff;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+
+.wish-note.own {
+  box-shadow:
+    0 0 0 1.5px rgba(var(--rose-rgb), 0.55),
+    var(--shadow);
+}
+
+/* A freshly sent note drops onto the wall like it was just pinned up. */
+.wish-note.fresh {
+  animation: wish-pin 0.9s var(--ease-spring) both;
+}
+
+@keyframes wish-pin {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) rotate(calc(var(--tilt, 0deg) - 14deg)) scale(0.6);
+  }
+}
+
+.wish-toggle {
+  display: flex;
+  margin: 26px auto 0;
+}
+
+.wish-toggle[hidden] {
+  display: none;
+}
+
+/* ---------- Paper plane (flies from the send button to the wall) ---------- */
+
+.wish-plane {
+  position: fixed;
+  z-index: 60;
+  width: 38px;
+  height: 38px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.wish-plane svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--paper);
+  stroke: var(--rose-deep);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 6px 10px rgba(var(--wine-rgb), 0.3));
+}
+
+/* ---------- Tiers ---------- */
+
+.lite .wish-wall.is-marquee {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.lite .wish-note {
+  box-shadow: var(--shadow);
+}

@@ -434,12 +434,25 @@ function rsvp() {
       <label class="field"><span>Lời chúc</span>
         <textarea name="wish" rows="3" maxlength="300" placeholder="Chúc hai bạn trăm năm hạnh phúc!"></textarea>
       </label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <p class="form-error" role="alert" hidden></p>
       <div class="form-actions">
-        <button class="btn btn-primary" type="submit">Gửi tin nhắn</button>
+        <button class="btn btn-primary" type="submit" data-send>Gửi lời chúc</button>
         <button class="btn btn-ghost" type="button" data-zalo>Gửi qua Zalo</button>
       </div>
+      <p class="form-note">Lời chúc sẽ hiện lên sổ lưu bút bên dưới cho mọi người cùng đọc.</p>
     </form>
+    <div class="wishes" id="wishes">
+      <header class="wishes-head" data-reveal>
+        <p class="script">Sổ lưu bút</p>
+        <h3>Lời chúc gửi đến đôi mình</h3>
+        <span class="wish-count">${heart}<b data-wish-count>0</b> lời chúc</span>
+      </header>
+      <div class="wish-wall is-empty" data-wall aria-live="polite">
+        <p class="wish-empty">Đang mở sổ lưu bút…</p>
+      </div>
+      <button class="btn btn-soft wish-toggle" type="button" data-wish-toggle hidden>Xem tất cả lời chúc</button>
+    </div>
   </section>`;
 }
 
