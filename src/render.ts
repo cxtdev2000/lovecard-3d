@@ -353,6 +353,7 @@ function eventCard(e: WeddingEvent, i: number) {
 function events() {
   return `
   <section class="section events" id="events">
+    <span class="venue-bg" aria-hidden="true"></span>
     <span class="arches" data-draw data-reveal aria-hidden="true">${arches}</span>
     ${secHead("Sự kiện", "Lễ cưới")}
     <div class="event-grid">${w.events.map(eventCard).join("")}</div>

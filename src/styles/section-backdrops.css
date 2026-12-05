@@ -98,6 +98,30 @@
 
 /* ---------- Events: nested arches drawing in behind the cards ---------- */
 
+/* The real venue (The Pandora Center ballroom) under a theme-tinted veil so the card stays legible. */
+.events {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.venue-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(180deg, var(--ivory) 0%, color-mix(in srgb, var(--ivory) 55%, transparent) 18%, color-mix(in srgb, var(--blush) 32%, transparent) 55%, color-mix(in srgb, var(--ivory) 60%, transparent) 84%, var(--ivory) 100%),
+    url("/photos/pandora-venue-sm.webp") center 40% / cover no-repeat;
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  .venue-bg {
+    background:
+      linear-gradient(180deg, var(--ivory) 0%, color-mix(in srgb, var(--ivory) 50%, transparent) 16%, color-mix(in srgb, var(--blush) 28%, transparent) 55%, color-mix(in srgb, var(--ivory) 55%, transparent) 86%, var(--ivory) 100%),
+      url("/photos/pandora-venue.webp") center 40% / cover no-repeat;
+  }
+}
+
 .arches {
   position: absolute;
   bottom: 0;
