@@ -91,7 +91,7 @@ export const wedding = {
       title: "Tiệc Cưới",
       start: "2027-01-17T11:00:00+07:00",
       durationMin: 180,
-      place: "The Pandora Center Hải Phòng",
+      place: "Sảnh Hera · Tầng 3 · The Pandora Center",
       address: "12 Võ Nguyên Giáp, Kênh Dương, Lê Chân, Hải Phòng",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=The+Pandora+Center,+12+V%C3%B5+Nguy%C3%AAn+Gi%C3%A1p,+K%C3%AAnh+D%C6%B0%C6%A1ng,+L%C3%AA+Ch%C3%A2n,+H%E1%BA%A3i+Ph%C3%B2ng",
     },

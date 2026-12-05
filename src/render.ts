@@ -134,10 +134,10 @@ function foldStage() {
                 ${families}
                 ${hasFamilies ? "" : `<span class="fold-mono">${esc(w.initials)}</span>`}
                 <p class="script">Trân trọng báo tin</p>
-                <p class="fold-caps">Lễ thành hôn của${hasFamilies ? " con chúng tôi" : ""}</p>
-                <p class="fold-person"><small>${esc(w.groom.role)}</small>${esc(w.groom.fullName)}</p>
+                <p class="fold-caps">Lễ thành hôn của${hasFamilies ? " hai con chúng tôi" : ""}</p>
+                <p class="fold-person"><small>${esc(w.groom.role)}</small>${esc(w.groom.name)}</p>
                 <p class="fold-amp script">&amp;</p>
-                <p class="fold-person"><small>${esc(w.bride.role)}</small>${esc(w.bride.fullName)}</p>
+                <p class="fold-person"><small>${esc(w.bride.role)}</small>${esc(w.bride.name)}</p>
                 <div class="fold-date"><span>${esc(main.weekday)}</span><b>${main.day}</b><span>Tháng ${main.month}</span><em>${main.year}</em></div>
                 <p class="fold-lunar">${esc(w.lunarDate)}</p>
               </div>
@@ -166,8 +166,8 @@ function foldStage() {
                 <span class="fold-window"></span>
                 <span class="fold-finder"></span>
                 <p class="fold-caps"><i></i>Photo booth</p>
-                <p class="script">Cùng chụp một tấm nhé!</p>
-                <p class="fold-small">Giơ khung lên &amp; lưu lại khoảnh khắc ngày vui</p>
+                <p class="script">Trăm năm tình viên mãn</p>
+                <p class="fold-small">Bạc đầu nghĩa phu thê</p>
                 ${shade}
               </div>
               <div class="face face-back fold-frame fold-cover">
