@@ -14,6 +14,15 @@
   scrollbar-width: none;
   padding: 36px calc(50% - var(--cw) / 2) 44px;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.cf-track.dragging {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  cursor: grabbing;
 }
 
 .cf-track::-webkit-scrollbar {

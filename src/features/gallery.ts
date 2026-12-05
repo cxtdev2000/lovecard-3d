@@ -54,6 +54,51 @@ export function initGallery() {
     e.preventDefault();
   });
 
+  // Swipe/drag: the track follows the finger (or mouse) and snaps to the next card on release.
+  // touch-action: pan-y in CSS keeps vertical page scrolling native; a vertical swipe fires
+  // pointercancel and we bow out.
+  let drag: { id: number; x: number; y: number; left: number; t: number; moved: boolean } | null = null;
+  let suppressClick = false;
+  let start = 0;
+  const endDrag = (e: PointerEvent, cancelled: boolean) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { x, t, moved } = drag;
+    drag = null;
+    track.classList.remove("dragging");
+    if (!moved) return;
+    const dx = e.clientX - x;
+    const fast = Math.abs(dx) / Math.max(1, performance.now() - t) > 0.4;
+    const steps = cancelled ? 0 : Math.round(-dx / width) || (Math.abs(dx) > 40 || fast ? (dx < 0 ? 1 : -1) : 0);
+    goTo(start + steps);
+  };
+  track.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: track.scrollLeft, t: performance.now(), moved: false };
+    start = current;
+    suppressClick = false;
+  });
+  track.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
+      drag.moved = suppressClick = true;
+      track.classList.add("dragging");
+      track.setPointerCapture(e.pointerId);
+    }
+    track.scrollLeft = drag.left - dx;
+  });
+  track.addEventListener("pointerup", (e) => endDrag(e, false));
+  track.addEventListener("pointercancel", (e) => endDrag(e, true));
+  track.addEventListener("click", (e) => {
+    if (suppressClick) {
+      e.stopPropagation();
+      e.preventDefault();
+      suppressClick = false;
+    }
+  }, true);
+  track.addEventListener("dragstart", (e) => e.preventDefault());
+
   const lightbox = initLightbox(goTo);
   items.forEach((el, i) =>
     el.addEventListener("click", () => (i === current ? lightbox.open(i) : goTo(i))),
