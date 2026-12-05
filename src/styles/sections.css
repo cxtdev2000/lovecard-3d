@@ -309,6 +309,12 @@
   margin: 0 auto;
 }
 
+/* A single event (just the party) stays card-sized instead of stretching across the page. */
+.event-grid > :only-child {
+  justify-self: center;
+  width: min(100%, 460px);
+}
+
 .event-card {
   position: relative;
   display: grid;

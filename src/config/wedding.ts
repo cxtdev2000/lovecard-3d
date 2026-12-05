@@ -74,20 +74,6 @@ export const wedding = {
 
   events: [
     {
-      title: "Lễ Vu Quy",
-      start: "2027-01-17T07:00:00+07:00",
-      durationMin: 120,
-      place: "Tư gia nhà gái",
-      address: "Hải Phòng",
-    },
-    {
-      title: "Lễ Thành Hôn",
-      start: "2027-01-17T09:00:00+07:00",
-      durationMin: 120,
-      place: "Tư gia nhà trai",
-      address: "Hải Phòng",
-    },
-    {
       title: "Tiệc Cưới",
       start: "2027-01-17T11:00:00+07:00",
       durationMin: 180,
