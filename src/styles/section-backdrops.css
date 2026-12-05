@@ -109,15 +109,33 @@
   inset: 0;
   z-index: -2;
   background:
-    linear-gradient(180deg, var(--ivory) 0%, color-mix(in srgb, var(--ivory) 55%, transparent) 18%, color-mix(in srgb, var(--blush) 32%, transparent) 55%, color-mix(in srgb, var(--ivory) 60%, transparent) 84%, var(--ivory) 100%),
+    linear-gradient(180deg, var(--ivory) 0%, color-mix(in srgb, var(--ivory) 88%, transparent) 14%, color-mix(in srgb, var(--ivory) 70%, transparent) 30%, color-mix(in srgb, var(--blush) 32%, transparent) 60%, color-mix(in srgb, var(--ivory) 60%, transparent) 84%, var(--ivory) 100%),
     url("/photos/pandora-venue-sm.webp") center 40% / cover no-repeat;
   pointer-events: none;
+}
+
+/* A soft paper glow behind the heading so it never sinks into the chandelier lights. */
+.events .sec-head {
+  position: relative;
+}
+
+.events .sec-head::before {
+  content: "";
+  position: absolute;
+  inset: -18% -12%;
+  z-index: -1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ivory) 92%, transparent), color-mix(in srgb, var(--ivory) 60%, transparent) 60%, transparent);
+  pointer-events: none;
+}
+
+.events .sec-head :is(h2, p, span) {
+  text-shadow: 0 0 14px var(--ivory), 0 0 4px var(--ivory);
 }
 
 @media (min-width: 900px) {
   .venue-bg {
     background:
-      linear-gradient(180deg, var(--ivory) 0%, color-mix(in srgb, var(--ivory) 50%, transparent) 16%, color-mix(in srgb, var(--blush) 28%, transparent) 55%, color-mix(in srgb, var(--ivory) 55%, transparent) 86%, var(--ivory) 100%),
+      linear-gradient(180deg, var(--ivory) 0%, color-mix(in srgb, var(--ivory) 86%, transparent) 14%, color-mix(in srgb, var(--ivory) 66%, transparent) 30%, color-mix(in srgb, var(--blush) 28%, transparent) 60%, color-mix(in srgb, var(--ivory) 55%, transparent) 86%, var(--ivory) 100%),
       url("/photos/pandora-venue.webp") center 40% / cover no-repeat;
   }
 }
