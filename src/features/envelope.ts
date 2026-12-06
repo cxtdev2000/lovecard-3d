@@ -5,7 +5,8 @@ import { sparkleBurst } from "./sparkle-burst";
 
 /**
  * Fills the guest name of a named link (made on /invite) on the envelope, the hero greeting
- * (`[data-guest-line]`, shown only for named links) and the invitation's guest line (`[data-guest]`).
+ * (`[data-guest-line]`, shown only for named links) and the guest lines on the 3D card's
+ * cover and invitation panel (`[data-guest]`).
  */
 function personalise() {
   const to = guestName();
@@ -13,6 +14,7 @@ function personalise() {
   for (const el of [$("#guest-name"), ...$$("[data-guest]")]) el.textContent = to;
   for (const el of $$<HTMLElement>("[data-guest-line]")) el.hidden = false;
   $(".env-to")?.classList.toggle("long", to.length > 18);
+  for (const el of $$(".fold-cover-guest")) el.classList.toggle("long", to.length > 22);
 }
 
 /** Opening sequence: flap swings open in 3D → letter rises → the whole intro dissolves into the card. */

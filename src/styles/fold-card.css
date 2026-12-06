@@ -247,6 +247,39 @@
   right: 0;
 }
 
+/* Guest line above the couple's names, filled from a named /invite link; a blank dotted line
+   (for handwriting) on the printed card and on unnamed links. */
+.fold-cover-guest {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.15em;
+  margin-bottom: 0.9em !important;
+  font-size: 0.62em;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fold-cover-guest b {
+  width: 17em;
+  max-width: 100%;
+  min-height: 1.45em;
+  border-bottom: 1px dotted rgba(var(--gold-rgb), 0.95);
+  font-family: var(--f-script);
+  font-size: 2.1em;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--wine);
+  overflow-wrap: anywhere;
+}
+
+.fold-cover-guest.long b {
+  font-size: 1.6em;
+}
+
 .fold-cover .script {
   position: relative;
   font-size: 2.15em;

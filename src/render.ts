@@ -173,6 +173,7 @@ function foldStage() {
               <div class="face face-back fold-frame fold-cover">
                 <span class="fold-window"></span>
                 <p class="fold-caps">Save the date</p>
+                <p class="fold-cover-guest">Trân trọng kính mời<b data-guest></b></p>
                 <p class="script">${esc(w.groom.name)} <span>&amp;</span> ${esc(w.bride.name)}</p>
                 <p class="fold-cover-date">${main.day} · ${main.month} · ${main.year}</p>
                 <span class="fold-sprig tl">${sprig}</span><span class="fold-sprig tr">${sprig}</span>
