@@ -145,7 +145,7 @@ function foldStage() {
             <div class="fold-panel fold-c">
               <div class="face fold-details">
                 <p class="script">Trân trọng kính mời</p>
-                <p class="fold-guest" data-guest>Quý khách</p>
+                <p class="fold-guest" data-guest></p>
                 <p class="fold-small">tới dự bữa tiệc chung vui cùng gia đình chúng tôi</p>
                 <p class="fold-caps">${esc(party.title)}</p>
                 <p class="fold-time">${when.time}</p>

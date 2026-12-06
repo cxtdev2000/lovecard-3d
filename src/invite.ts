@@ -60,7 +60,7 @@ function page() {
           <strong data-preview>Quý khách</strong>
           <span class="inv-env-seal" aria-hidden="true">${esc(w.initials)}</span>
         </div>
-        <figcaption>Khách sẽ thấy tên mình ngay trên phong bì</figcaption>
+        <figcaption>Tên khách hiện trên phong bì và dòng "Trân trọng kính mời" trong thiệp</figcaption>
       </figure>
     </div>
 
