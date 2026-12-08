@@ -38,8 +38,8 @@ export function initMusic() {
   });
 
   return {
+    // The toggle stays hidden: the music just plays once the envelope is opened.
     start() {
-      btn.hidden = false;
       play();
     },
   };
