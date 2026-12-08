@@ -46,7 +46,7 @@ export const wedding = {
   /** Default colour theme (see `config/themes.ts`); a guest link can override it with `?theme=<id>`. */
   theme: "hong-do" satisfies ThemeId as ThemeId,
   /** Show the floating palette button so guests can switch themes themselves. */
-  themePicker: true,
+  themePicker: false,
   music: "https://cdn.jsdelivr.net/gh/saygoodbyethe3-bit/music-hosting/Beautiful in White - Westlife.mp3",
 
   groom: {
