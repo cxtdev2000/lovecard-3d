@@ -178,11 +178,11 @@
 /* The window is see-through; its spread shadow is the paper around it. */
 .fold-window {
   position: absolute;
-  top: 4.6em;
-  left: 3.6em;
-  right: 3.6em;
-  height: 17.4em;
-  border-radius: 11.4em 11.4em 0.6em 0.6em;
+  top: 5.2em;
+  left: 5.8em;
+  right: 5.8em;
+  height: 16em;
+  border-radius: 9.2em 9.2em 0.6em 0.6em;
   box-shadow: 0 0 0 40em var(--paper);
 }
 
@@ -195,13 +195,13 @@
 
 .fold-window::before {
   inset: -0.6em;
-  border-radius: 12em 12em 1.2em 1.2em;
+  border-radius: 9.8em 9.8em 1.2em 1.2em;
 }
 
 .fold-window::after {
   inset: -1.1em;
   border-color: rgba(var(--gold-rgb), 0.45);
-  border-radius: 12.5em 12.5em 1.7em 1.7em;
+  border-radius: 10.3em 10.3em 1.7em 1.7em;
 }
 
 /* Positioned so the window's paper (its spread shadow) stays beneath the print. */
@@ -337,10 +337,10 @@
 
 .fold-finder {
   position: absolute;
-  top: 3.3em;
-  left: 2.3em;
-  right: 2.3em;
-  height: 20em;
+  top: 3.9em;
+  left: 4.5em;
+  right: 4.5em;
+  height: 18.6em;
   --c: var(--rose-deep);
   background:
     linear-gradient(var(--c), var(--c)) 0 0 / 1.8em 1.5px,
