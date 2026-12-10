@@ -1,14 +1,15 @@
 /*
  * 3D folded invitation in the hero (render.ts foldStage, features/fold-card.ts; full tier only).
  * Every size inside the card is in em of one thirtieth of a panel width, so the layout is the
- * same at any size, including print: one panel is 5:7 (127 × 178 mm), the open sheet three wide.
+ * same at any size, including print: the open sheet is 380 × 145 mm (the printer's sheet size),
+ * so one panel is 126.67 × 145 mm, 30em × 34.34em.
  */
 
 /* ---------- Pinned scene ---------- */
 
 .hero-fold {
-  --pw: min(68vw, 330px, 40vh);
-  --pw: min(68vw, 330px, 40svh);
+  --pw: min(68vw, 330px, 48vh);
+  --pw: min(68vw, 330px, 48svh);
   display: block;
   /* Block containers honour these now; the pin must span the track from its top. */
   align-content: normal;
@@ -36,7 +37,7 @@
 
 .hero-fold .hero-stage {
   width: var(--pw);
-  height: calc(var(--pw) * 1.4);
+  height: calc(var(--pw) * 1.1447); /* 145 / (380 / 3) */
   perspective: none;
 }
 
@@ -61,14 +62,14 @@
 
 @media (min-width: 900px) {
   .hero-fold {
-    --pw: min(400px, 54vh);
+    --pw: min(400px, 64vh);
     height: 260vh;
   }
 }
 
 @media (max-height: 520px) and (orientation: landscape) {
   .hero-fold {
-    --pw: 46vh;
+    --pw: 55vh;
   }
 }
 
@@ -177,11 +178,11 @@
 /* The window is see-through; its spread shadow is the paper around it. */
 .fold-window {
   position: absolute;
-  top: 6.2em;
-  left: 4.4em;
-  right: 4.4em;
-  height: 23em;
-  border-radius: 10.6em 10.6em 0.6em 0.6em;
+  top: 5.2em;
+  left: 5.8em;
+  right: 5.8em;
+  height: 16em;
+  border-radius: 9.2em 9.2em 0.6em 0.6em;
   box-shadow: 0 0 0 40em var(--paper);
 }
 
@@ -194,13 +195,13 @@
 
 .fold-window::before {
   inset: -0.6em;
-  border-radius: 11.2em 11.2em 1.2em 1.2em;
+  border-radius: 9.8em 9.8em 1.2em 1.2em;
 }
 
 .fold-window::after {
   inset: -1.1em;
   border-color: rgba(var(--gold-rgb), 0.45);
-  border-radius: 11.7em 11.7em 1.7em 1.7em;
+  border-radius: 10.3em 10.3em 1.7em 1.7em;
 }
 
 /* Positioned so the window's paper (its spread shadow) stays beneath the print. */
@@ -242,7 +243,7 @@
 
 .fold-frame .fold-caps {
   position: absolute;
-  top: 2.5em;
+  top: 2.2em;
   left: 0;
   right: 0;
 }
@@ -307,8 +308,8 @@
 .fold-sprig {
   position: absolute;
   top: 1.1em;
-  width: 5em;
-  height: 5em;
+  width: 4.4em;
+  height: 4.4em;
   color: var(--gold);
   opacity: 0.75;
 }
@@ -336,10 +337,10 @@
 
 .fold-finder {
   position: absolute;
-  top: 4.9em;
-  left: 3.1em;
-  right: 3.1em;
-  height: 25.6em;
+  top: 3.9em;
+  left: 4.5em;
+  right: 4.5em;
+  height: 18.6em;
   --c: var(--rose-deep);
   background:
     linear-gradient(var(--c), var(--c)) 0 0 / 1.8em 1.5px,
