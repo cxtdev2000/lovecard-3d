@@ -25,7 +25,7 @@ export type FoldFrames = { manifest: FoldManifest; canvas: HTMLCanvasElement; sh
 
 type NavigatorMemory = Navigator & { deviceMemory?: number };
 
-const AHEAD = 2; // neighbours decoded on each side of the wanted frame
+const AHEAD = 3; // frames decoded ahead of the wanted one, in the direction of the scroll
 
 /** FNV-1a of the card's text (guest name left out), photo paths and palette. Same code runs in the capture script. */
 export function foldSignature(card: HTMLElement) {
@@ -68,7 +68,7 @@ export async function loadFoldFrames(card: HTMLElement, onPaint: (p: number) => 
   canvas.className = "fold-frames";
   canvas.width = Math.round(manifest.w * dpr);
   canvas.height = Math.round(manifest.h * dpr);
-  const keep = Math.max(4, Math.floor(((lowMemory ? 24 : 64) << 20) / (canvas.width * canvas.height * 4)));
+  const keep = Math.max(AHEAD + 3, Math.floor(((lowMemory ? 32 : 64) << 20) / (canvas.width * canvas.height * 4)));
   const resize = dpr < manifest.dpr ? { resizeWidth: canvas.width, resizeHeight: canvas.height, resizeQuality: "high" as const } : undefined;
   const bitmap = (blob: Blob) => (resize ? createImageBitmap(blob, resize).catch(() => createImageBitmap(blob)) : createImageBitmap(blob));
   canvas.setAttribute("aria-hidden", "true");
@@ -76,13 +76,15 @@ export async function loadFoldFrames(card: HTMLElement, onPaint: (p: number) => 
   if (!ctx) return null;
 
   const blobs: (Blob | undefined)[] = [];
+  const asked = new Set<number>();
   const bitmaps = new Map<number, ImageBitmap>();
   const decoding = new Set<number>();
   let want = 0;
+  let dir = 1; // scroll direction
   let painted = -1;
 
   const fetchFrame = async (i: number) => {
-    if (blobs[i]) return;
+    asked.add(i);
     const res = await fetch(`${DIR}f${i}.webp`);
     if (res.ok) blobs[i] = await res.blob();
   };
@@ -122,9 +124,10 @@ export async function loadFoldFrames(card: HTMLElement, onPaint: (p: number) => 
   const near = () => {
     decode(want);
     for (let d = 1; d <= AHEAD; d++) {
-      if (want + d < count) decode(want + d);
-      if (want - d >= 0) decode(want - d);
+      const i = want + d * dir;
+      if (i >= 0 && i < count) decode(i);
     }
+    if (want - dir >= 0 && want - dir < count) decode(want - dir);
   };
 
   const show = (p: number) => {
@@ -135,27 +138,39 @@ export async function loadFoldFrames(card: HTMLElement, onPaint: (p: number) => 
       if (manifest.p[mid] < p) lo = mid + 1;
       else hi = mid;
     }
+    const was = want;
     want = lo > 0 && p - manifest.p[lo - 1] < manifest.p[lo] - p ? lo - 1 : lo;
+    if (want !== was) dir = want > was ? 1 : -1;
     near();
     paint();
   };
 
-  await fetchFrame(0);
+  await fetchFrame(0).catch(() => {});
   if (!blobs[0]) return null;
   const first = await bitmap(blobs[0]).catch(() => null);
   if (!first) return null;
   bitmaps.set(0, first);
   paint();
 
-  // The rest download in the background: every 8th frame first, so any scroll position soon
-  // has a frame close by, then the ones in between.
-  const order = [...Array(count).keys()].sort((a, b) => Number(a % 8 !== 0) - Number(b % 8 !== 0) || a - b);
-  let next = 1;
+  // The rest download in the background, nearest the guest's place first (ahead of it before
+  // behind): every 8th frame counts as closer, so any scroll position soon has a frame near by,
+  // and even frames before odd ones, so a slow connection first gets the motion at half the steps.
+  const weight = (i: number) => {
+    const d = i >= want === dir > 0 ? Math.abs(i - want) : 1.5 * Math.abs(i - want);
+    return d * (i % 8 === 0 ? 0.25 : i % 2 === 0 ? 1 : 3);
+  };
+  const pick = () => {
+    let best = -1;
+    for (let i = 0; i < count; i++) if (!asked.has(i) && (best < 0 || weight(i) < weight(best))) best = i;
+    return best;
+  };
   const worker = async () => {
-    while (next < order.length) {
-      const i = order[next++];
+    for (let i = pick(); i >= 0; i = pick()) {
       await fetchFrame(i).catch(() => {});
-      if (Math.abs(i - want) <= AHEAD) decode(i);
+      if (Math.abs(i - want) <= AHEAD + 1) {
+        near();
+        paint();
+      }
     }
   };
   void Promise.all([worker(), worker(), worker()]);
