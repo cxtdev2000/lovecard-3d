@@ -14,9 +14,13 @@
   scrollbar-width: none;
   padding: 36px calc(50% - var(--cw) / 2) 44px;
   -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
-  cursor: grab;
   user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cf-track {
+    cursor: grab;
+  }
 }
 
 .cf-track.dragging {
@@ -41,10 +45,48 @@
   background: var(--blush);
   box-shadow: var(--shadow-lg);
   scroll-snap-align: center;
+  scroll-snap-stop: always;
   transform: perspective(1000px) translate3d(calc(var(--d, 0) * -22%), 0, 0)
     rotateY(calc(clamp(-1, var(--d, 0), 1) * -42deg)) scale(calc(1 - var(--ad, 0) * 0.12));
   opacity: calc(1 - var(--ad, 0) * 0.28);
   will-change: transform;
+}
+
+/* The centred photo gets a thin inner frame and one soft light sweep as it lands. */
+.cf-item::before,
+.cf-item::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cf-item::before {
+  inset: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 13px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.cf-item::after {
+  inset: 0;
+  background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.42) 50%, transparent 62%);
+  transform: translateX(-130%);
+}
+
+.cf-item.is-on::before {
+  opacity: 1;
+}
+
+.cf-item.is-on::after {
+  animation: cf-shine 1.2s 0.2s ease-out;
+}
+
+@keyframes cf-shine {
+  to {
+    transform: translateX(130%);
+  }
 }
 
 .cf-item img {
@@ -79,11 +121,49 @@
   right: max(16px, calc(50% - var(--cw) - 90px));
 }
 
+.cf-dots {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin: -18px 0 6px;
+}
+
+.cf-dot {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cf-dot::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: auto;
+  border-radius: 3px;
+  background: var(--gold-soft);
+  transition: transform 0.35s ease, background-color 0.35s ease;
+}
+
+.cf-dot[aria-current]::before {
+  background: var(--gold);
+  transform: scaleX(2.6);
+}
+
 .cf-count {
   text-align: center;
   font-family: var(--f-serif);
   color: var(--muted);
   letter-spacing: 0.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-item.is-on::after {
+    animation: none;
+  }
 }
 
 @media (min-width: 768px) {

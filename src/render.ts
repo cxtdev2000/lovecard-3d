@@ -380,6 +380,9 @@ function gallery() {
       <button class="cf-nav prev" type="button" data-cf="-1" aria-label="Ảnh trước">${icon.prev}</button>
       <button class="cf-nav next" type="button" data-cf="1" aria-label="Ảnh sau">${icon.next}</button>
     </div>
+    <div class="cf-dots" role="group" aria-label="Chọn ảnh">
+      ${w.gallery.map((_, i) => `<button class="cf-dot" type="button" aria-label="Ảnh ${i + 1}"></button>`).join("")}
+    </div>
     <p class="cf-count" aria-live="polite"><span id="cf-current">1</span> / ${w.gallery.length}</p>
   </section>`;
 }
