@@ -5,6 +5,7 @@ import { DynamoDBDocumentClient } from "@aws-sdk/lib-dynamodb";
  * One DynamoDB table (on-demand billing, so no monthly cap that could lock the guest book):
  *   pk "reply"    / sk "rsvp/<time>-<id>.json"  one RSVP + wish; sk sorts by time
  *   pk "settings" / sk "current"                card overrides edited on /manage
+ *   pk "invite"   / sk "<guest name>"           one named link made on /invite, shared by every device
  * Vercel reserves the AWS_* env names, so the credentials live in DDB_*.
  */
 

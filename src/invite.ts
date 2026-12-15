@@ -9,7 +9,7 @@ import { copyText, toast } from "./lib/toast";
 /**
  * /invite: the couple types guest names (one per line) and gets a named link for each,
  * `/m/<name>`, which opens the card with that name on the envelope and in the share preview.
- * Links made on this device are kept in localStorage so the list survives a reload.
+ * The list lives on the server (/api/invites), so links made on any phone show up on every other one.
  */
 
 type Invite = { name: string; at: number };
@@ -17,8 +17,29 @@ type Invite = { name: string; at: number };
 const STORE = "invite-links";
 const PREFIXES = ["Anh", "Chị", "Em", "Bạn", "Cô", "Chú", "Bác", "Gia đình"];
 
-let invites: Invite[] = JSON.parse(localStorage.getItem(STORE) ?? "[]");
-const save = () => localStorage.setItem(STORE, JSON.stringify(invites));
+let invites: Invite[] = [];
+
+/** Every call answers with the whole list, so the page always shows what the server holds. */
+async function api(method: "GET" | "POST" | "DELETE", body?: unknown) {
+  const res = await fetch("/api/invites", {
+    method,
+    headers: body ? { "content-type": "application/json" } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = (await res.json().catch(() => ({}))) as { invites?: Invite[]; error?: string };
+  if (!res.ok || !data.invites) throw new Error(data.error || "Không kết nối được, bạn thử lại nhé");
+  invites = data.invites;
+}
+const failed = (err: unknown) => toast(err instanceof Error ? err.message : "Có lỗi, bạn thử lại nhé");
+
+/** Links made before the list moved to the server sit in this browser only: upload them once. */
+async function load() {
+  const old: Invite[] = JSON.parse(localStorage.getItem(STORE) ?? "[]");
+  if (old.length) {
+    await api("POST", { invites: old });
+    localStorage.removeItem(STORE);
+  } else await api("GET");
+}
 
 /** "/" would split the path, and the card shows at most 60 characters. */
 const tidy = (name: string) => name.replace(/[/\\]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
@@ -136,7 +157,7 @@ async function init() {
     syncPreview();
   });
 
-  form.addEventListener("submit", (ev) => {
+  form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const names = [...new Set(input.value.split("\n").map(tidy).filter(Boolean))];
     if (!names.length) {
@@ -146,9 +167,15 @@ async function init() {
       return;
     }
     error.hidden = true;
-    const now = Date.now();
-    invites = [...names.map((name) => ({ name, at: now })), ...invites.filter((i) => !names.includes(i.name))];
-    save();
+    const submit = form.querySelector<HTMLButtonElement>("[type=submit]")!;
+    submit.disabled = true;
+    try {
+      await api("POST", { invites: names.map((name) => ({ name })) });
+    } catch (err) {
+      return failed(err);
+    } finally {
+      submit.disabled = false;
+    }
     renderList(names);
     input.value = "";
     syncPreview();
@@ -165,20 +192,19 @@ async function init() {
     if (act === "msg") toast((await copyText(message(name))) ? "Đã sao chép lời mời — dán vào Zalo/Messenger nhé!" : "Không sao chép được");
     if (act === "share") navigator.share({ title: `Thiệp mời gửi ${name}`, text: message(name).split("\n")[0], url: linkFor(name) }).catch(() => {});
     if (act === "del") {
-      invites = invites.filter((i) => i.name !== name);
-      save();
-      renderList();
+      btn.disabled = true;
+      await api("DELETE", { name }).then(() => renderList(), failed);
+      btn.disabled = false;
     }
   });
 
-  $("[data-clear]").addEventListener("click", () => {
-    if (!confirm("Xoá toàn bộ danh sách link đã tạo trên máy này? (Link đã gửi vẫn mở được)")) return;
-    invites = [];
-    save();
-    renderList();
+  $("[data-clear]").addEventListener("click", async () => {
+    if (!confirm("Xoá toàn bộ danh sách link đã tạo? Mọi máy sẽ không thấy danh sách nữa (link đã gửi vẫn mở được).")) return;
+    await api("DELETE", { all: true }).then(() => renderList(), failed);
   });
 
   renderList();
+  await load().then(() => renderList(), failed);
 }
 
 init();
