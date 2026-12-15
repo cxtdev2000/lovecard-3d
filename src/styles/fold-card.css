@@ -59,6 +59,34 @@
   animation: sway 9s ease-in-out infinite;
 }
 
+/* Phones play the sheet from pre-rendered frames (fold-frames.ts); the DOM card stays only to
+   carry the guest's name, every other face element hidden, and is dropped without a name. */
+.fold-seq .hero-float {
+  position: relative;
+}
+
+.fold-frames {
+  position: absolute;
+  pointer-events: none;
+}
+
+.fold-seq .fold-sway {
+  animation: none;
+}
+
+.fold-seq:not(.fold-named) .fold-move {
+  display: none;
+}
+
+.fold-seq .face {
+  visibility: hidden;
+}
+
+.fold-seq .fold-card [data-guest] {
+  visibility: visible;
+  border-color: transparent;
+}
+
 @media (min-width: 900px) {
   .hero-fold {
     --pw: min(400px, 54vh);

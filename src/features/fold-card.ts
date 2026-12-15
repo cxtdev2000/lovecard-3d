@@ -1,4 +1,6 @@
 import { $ } from "../lib/dom";
+import { guestName } from "../lib/guest";
+import { loadFoldFrames, type FoldFrames } from "./fold-frames";
 
 /** Smoothstep of `p` across [from, to]: 0 before, 1 after, eased in between. */
 const span = (p: number, from: number, to: number) => {
@@ -15,6 +17,8 @@ const FOLLOW_S = 0.09; // time constant of the card catching up with the scroll
  * to show the invitation inside. Phones, too narrow for the open sheet, pan from panel to panel
  * before pulling back to the whole card; wide screens frame the whole sheet as it opens.
  * The card eases after the scroll rather than snapping to it, so wheel steps still read as motion.
+ * On phones the sheet itself is played from pre-rendered frames (fold-frames.ts) once they load;
+ * the DOM card then only carries the guest's name over them. `?fold3d` keeps the live 3D card.
  */
 export function initFoldCard() {
   const hero = document.querySelector<HTMLElement>(".hero-fold");
@@ -25,6 +29,7 @@ export function initFoldCard() {
   const card = $(".fold-card", hero);
   const flapA = $(".fold-a", hero);
   const flapC = $(".fold-c", hero);
+  const float = $(".hero-float", hero);
 
   let pw = 0; // panel width
   let home = [0, 0]; // from the card's place in the layout to the middle of the screen
@@ -36,6 +41,10 @@ export function initFoldCard() {
   let drawn = -1; // progress last written to the DOM
   let last = 0;
   let raf = 0;
+  let frames: FoldFrames | null = null;
+
+  /** Phone scale at progress p for the given fits; the frames were filmed with the reference phone's. */
+  const phoneScale = (p: number, one: number, all: number) => mix(mix(1, one, span(p, 0, 0.16)), all, span(p, 0.86, 1));
 
   const measure = () => {
     pw = stage.offsetWidth;
@@ -50,8 +59,14 @@ export function initFoldCard() {
     home = [vw / 2 - x - pw / 2, vh / 2 - y - ph / 2];
     fitOne = Math.min(1.15, (vw - 40) / pw, (vh - 96) / ph);
     fitAll = Math.min(1, (vw - 48) / (3 * pw), (vh - 96) / ph);
-    wide = fitAll >= 0.8;
+    wide = !frames && fitAll >= 0.8;
     travel = Math.max(1, hero.offsetHeight - pin.offsetHeight);
+    if (frames) {
+      // The canvas is the filmed box at this phone's panel size, centred on the panel.
+      const { w, h, pw: refPw } = frames.manifest;
+      const [cw, ch] = [(w * pw) / refPw, (h * pw) / refPw];
+      Object.assign(frames.canvas.style, { width: `${cw}px`, height: `${ch}px`, left: `${(pw - cw) / 2}px`, top: `${(ph - ch) / 2}px` });
+    }
   };
 
   const draw = (p: number) => {
@@ -66,20 +81,26 @@ export function initFoldCard() {
       s = mix(1, fitAll, Math.max(a, c)) * (1 - 0.05 * rest);
     } else {
       cam = span(p, 0.74, 0.86) * (1 - rest);
-      s = mix(mix(1, fitOne, lift), fitAll, rest);
+      s = phoneScale(p, fitOne, fitAll);
     }
     // Lean towards whichever panel is moving, and settle back like a card laid on a table.
     const yaw = 10 * (Math.sin(Math.PI * c) - Math.sin(Math.PI * a));
     const tilt = 12 * rest;
 
-    move.style.transform = `translate3d(${home[0] * lift}px, ${home[1] * lift}px, 0) scale(${s})`;
+    const glide = `translate3d(${home[0] * lift}px, ${home[1] * lift}px, 0)`;
+    move.style.transform = `${glide} scale(${s})`;
+    pin.style.setProperty("--fade", lift.toFixed(3));
+    if (frames) {
+      const m = frames.manifest;
+      frames.canvas.style.transform = `${glide} scale(${s / phoneScale(p, m.fitOne, m.fitAll)})`;
+      frames.show(p);
+    }
     card.style.transform = `rotateX(${tilt}deg) rotateY(${yaw}deg) translate3d(${-cam * pw}px, 0, 0)`;
     // A tiny lift keeps the folded panels from z-fighting with the one below.
     flapA.style.transform = `translate3d(0, 0, ${2 * (1 - a)}px) rotateY(${180 * (1 - a)}deg)`;
     flapC.style.transform = `translate3d(0, 0, ${1 - c}px) rotateY(${-180 * (1 - c)}deg)`;
     flapA.style.setProperty("--shade", (0.5 * Math.sin(Math.PI * a)).toFixed(3));
     flapC.style.setProperty("--shade", (0.5 * Math.sin(Math.PI * c)).toFixed(3));
-    pin.style.setProperty("--fade", lift.toFixed(3));
   };
 
   const target = () => Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / travel));
@@ -108,4 +129,17 @@ export function initFoldCard() {
   ro.observe(pin);
   ro.observe($(".hero-grid", hero));
   addEventListener("scroll", schedule, { passive: true });
+
+  measure();
+  if (wide || new URLSearchParams(location.search).has("fold3d")) return;
+  loadFoldFrames(card).then((f) => {
+    if (!f) return;
+    frames = f;
+    float.prepend(f.canvas);
+    hero.classList.add("fold-seq");
+    hero.classList.toggle("fold-named", !!guestName());
+    measure();
+    shown = target();
+    draw((drawn = shown));
+  });
 }

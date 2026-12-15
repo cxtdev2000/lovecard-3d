@@ -186,8 +186,10 @@ function foldStage() {
 }
 
 function hero() {
-  // Capable devices get the 3D folded invitation, pinned while it opens; the rest keep the photo.
-  const fold = getTier() === "full";
+  // The 3D folded invitation, pinned while it opens. Weak phones get it too, played from
+  // pre-rendered frames (features/fold-frames.ts); weak large screens and reduced motion keep the photo.
+  const tier = getTier();
+  const fold = tier === "full" || (tier === "lite" && matchMedia("(max-width: 899px)").matches);
   const scene = `
     <div class="hero-rays" aria-hidden="true"></div>
     <div class="hero-orbit" aria-hidden="true"><i></i><i></i></div>
