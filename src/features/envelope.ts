@@ -5,7 +5,7 @@ import { sparkleBurst } from "./sparkle-burst";
 
 /**
  * Fills the guest name of a named link (made on /invite) on the envelope, the hero greeting
- * (`[data-guest-line]`, shown only for named links) and the guest lines on the 3D card's
+ * (`[data-guest-line]`, shown only for named links, swapped in for `[data-guest-hide]`) and the guest lines on the 3D card's
  * cover and invitation panel (`[data-guest]`).
  */
 function personalise() {
@@ -13,6 +13,7 @@ function personalise() {
   if (!to) return;
   for (const el of [$("#guest-name"), ...$$("[data-guest]")]) el.textContent = to;
   for (const el of $$<HTMLElement>("[data-guest-line]")) el.hidden = false;
+  for (const el of $$<HTMLElement>("[data-guest-hide]")) el.hidden = true;
   $(".env-to")?.classList.toggle("long", to.length > 18);
   for (const el of $$(".fold-cover-guest")) el.classList.toggle("long", to.length > 22);
 }

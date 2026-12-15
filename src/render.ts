@@ -195,7 +195,7 @@ function hero() {
     <div class="hero-grid">
       <div class="hero-text">
         <p class="hero-guest" data-guest-line hidden>Trân trọng kính mời<strong data-guest>Quý khách</strong></p>
-        <p class="eyebrow">Chúng mình sắp cưới</p>
+        <p class="eyebrow"><span data-guest-line hidden>Tới dự lễ thành hôn của</span><span data-guest-hide>Chúng mình sắp cưới</span></p>
         <h1 class="names">
           <span>${esc(w.groom.name)}</span>
           <span class="amp">&amp;</span>
@@ -207,7 +207,7 @@ function hero() {
       ${fold ? foldStage() : photoStage()}
     </div>
     ${fold ? "" : `<p class="hero-quote" data-reveal>“${esc(w.quote)}”</p>`}
-    <a class="scroll-cue" href="#countdown" aria-label="Cuộn xuống"><span></span></a>`;
+    <a class="scroll-cue" href="#events" aria-label="Cuộn xuống"><span></span></a>`;
   return fold
     ? `<section class="hero hero-fold" id="top"><div class="fold-pin">${scene}</div></section>`
     : `<section class="hero" id="top">${scene}</section>`;
@@ -517,7 +517,7 @@ export function render(root: HTMLElement) {
   root.innerHTML = `
     ${intro()}
     <main class="card" id="card" inert>
-      ${hero()}${ribbons()}${countdown()}${letter()}${couple()}${story()}${events()}${gallery()}${gift()}${rsvp()}${footer()}
+      ${hero()}${ribbons()}${events()}${countdown()}${letter()}${couple()}${story()}${gallery()}${gift()}${rsvp()}${footer()}
     </main>
     ${overlays()}`;
 }
