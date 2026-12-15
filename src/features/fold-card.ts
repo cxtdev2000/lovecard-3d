@@ -42,9 +42,13 @@ export function initFoldCard() {
   let last = 0;
   let raf = 0;
   let frames: FoldFrames | null = null;
+  let frameP = 0; // progress of the frame on the canvas
+  let place = () => {}; // fits the painted frame to the current pose
 
   /** Phone scale at progress p for the given fits; the frames were filmed with the reference phone's. */
   const phoneScale = (p: number, one: number, all: number) => mix(mix(1, one, span(p, 0, 0.16)), all, span(p, 0.86, 1));
+  /** Phone pan at progress p: which panel is centred, -1 A, 0 B, 1 C. */
+  const phoneCam = (p: number) => span(p, 0.74, 0.86) * (1 - span(p, 0.86, 1));
 
   const measure = () => {
     pw = stage.offsetWidth;
@@ -80,7 +84,7 @@ export function initFoldCard() {
       cam = -0.5 * a + 0.5 * c;
       s = mix(1, fitAll, Math.max(a, c)) * (1 - 0.05 * rest);
     } else {
-      cam = span(p, 0.74, 0.86) * (1 - rest);
+      cam = phoneCam(p);
       s = phoneScale(p, fitOne, fitAll);
     }
     // Lean towards whichever panel is moving, and settle back like a card laid on a table.
@@ -91,9 +95,15 @@ export function initFoldCard() {
     move.style.transform = `${glide} scale(${s})`;
     pin.style.setProperty("--fade", lift.toFixed(3));
     if (frames) {
-      const m = frames.manifest;
-      frames.canvas.style.transform = `${glide} scale(${s / phoneScale(p, m.fitOne, m.fitAll)})`;
+      // A frame carries its own pan and zoom: slide and scale it from where it was filmed to where
+      // the card is now, so the motion stays continuous between frames and only the folds step.
+      const { canvas, manifest: m } = frames;
+      place = () => {
+        const k = s / phoneScale(frameP, m.fitOne, m.fitAll);
+        canvas.style.transform = `${glide} translate3d(${-s * pw * (cam - phoneCam(frameP))}px, 0, 0) scale(${k})`;
+      };
       frames.show(p);
+      place();
     }
     card.style.transform = `rotateX(${tilt}deg) rotateY(${yaw}deg) translate3d(${-cam * pw}px, 0, 0)`;
     // A tiny lift keeps the folded panels from z-fighting with the one below.
@@ -132,7 +142,11 @@ export function initFoldCard() {
 
   measure();
   if (wide || new URLSearchParams(location.search).has("fold3d")) return;
-  loadFoldFrames(card).then((f) => {
+  const painted = (p: number) => {
+    frameP = p;
+    place();
+  };
+  loadFoldFrames(card, painted).then((f) => {
     if (!f) return;
     frames = f;
     float.prepend(f.canvas);

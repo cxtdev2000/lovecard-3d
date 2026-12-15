@@ -23,9 +23,9 @@ export type FoldManifest = {
 
 export type FoldFrames = { manifest: FoldManifest; canvas: HTMLCanvasElement; show: (p: number) => void };
 
-const DIR = "/fold-frames/";
-const KEEP = 14; // decoded frames held at once (~3.7 MB each)
-const AHEAD = 3; // neighbours decoded on each side of the wanted frame
+type NavigatorMemory = Navigator & { deviceMemory?: number };
+
+const AHEAD = 2; // neighbours decoded on each side of the wanted frame
 
 /** FNV-1a of the card's text (guest name left out), photo paths and palette. Same code runs in the capture script. */
 export function foldSignature(card: HTMLElement) {
@@ -41,9 +41,16 @@ export function foldSignature(card: HTMLElement) {
   return (h >>> 0).toString(16);
 }
 
-/** Resolves once the first frame is on the canvas, or null when there are no usable frames. */
-export async function loadFoldFrames(card: HTMLElement): Promise<FoldFrames | null> {
+/**
+ * Resolves once the first frame is on the canvas, or null when there are no usable frames.
+ * `show(p)` asks for the frame nearest progress p; `onPaint` gets the progress of the frame
+ * actually painted, which lags behind while a frame is still decoding.
+ */
+export async function loadFoldFrames(card: HTMLElement, onPaint: (p: number) => void): Promise<FoldFrames | null> {
   if (!("createImageBitmap" in window)) return null;
+  // Frames come filmed for 2x and 3x screens; 1–2 GB phones take the 2x set even on a 3x screen.
+  const lowMemory = ((navigator as NavigatorMemory).deviceMemory ?? 4) <= 2;
+  const DIR = `/fold-frames/${!lowMemory && devicePixelRatio > 2.2 ? 3 : 2}x/`;
   let manifest: FoldManifest;
   try {
     const res = await fetch(`${DIR}manifest.json`);
@@ -55,10 +62,15 @@ export async function loadFoldFrames(card: HTMLElement): Promise<FoldFrames | nu
   if (!manifest.p?.length || manifest.sig !== foldSignature(card)) return null;
 
   const count = manifest.p.length;
+  // Lower-density screens decode the frames down; how many stay decoded follows a memory budget.
+  const dpr = Math.min(manifest.dpr, Math.max(1, devicePixelRatio || 1));
   const canvas = document.createElement("canvas");
   canvas.className = "fold-frames";
-  canvas.width = Math.round(manifest.w * manifest.dpr);
-  canvas.height = Math.round(manifest.h * manifest.dpr);
+  canvas.width = Math.round(manifest.w * dpr);
+  canvas.height = Math.round(manifest.h * dpr);
+  const keep = Math.max(4, Math.floor(((lowMemory ? 24 : 64) << 20) / (canvas.width * canvas.height * 4)));
+  const resize = dpr < manifest.dpr ? { resizeWidth: canvas.width, resizeHeight: canvas.height, resizeQuality: "high" as const } : undefined;
+  const bitmap = (blob: Blob) => (resize ? createImageBitmap(blob, resize).catch(() => createImageBitmap(blob)) : createImageBitmap(blob));
   canvas.setAttribute("aria-hidden", "true");
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
@@ -83,17 +95,18 @@ export async function loadFoldFrames(card: HTMLElement): Promise<FoldFrames | nu
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(bitmaps.get(best)!, 0, 0, canvas.width, canvas.height);
     painted = best;
+    onPaint(manifest.p[best]);
   };
 
   const decode = (i: number) => {
     const blob = blobs[i];
     if (!blob || bitmaps.has(i) || decoding.has(i)) return;
     decoding.add(i);
-    createImageBitmap(blob)
+    bitmap(blob)
       .then((bmp) => {
         bitmaps.set(i, bmp);
         // Drop the frames farthest from where the guest is now.
-        while (bitmaps.size > KEEP) {
+        while (bitmaps.size > keep) {
           let far = -1;
           for (const k of bitmaps.keys()) if (far < 0 || Math.abs(k - want) > Math.abs(far - want)) far = k;
           bitmaps.get(far)!.close();
@@ -129,7 +142,7 @@ export async function loadFoldFrames(card: HTMLElement): Promise<FoldFrames | nu
 
   await fetchFrame(0);
   if (!blobs[0]) return null;
-  const first = await createImageBitmap(blobs[0]).catch(() => null);
+  const first = await bitmap(blobs[0]).catch(() => null);
   if (!first) return null;
   bitmaps.set(0, first);
   paint();
