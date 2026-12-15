@@ -633,6 +633,14 @@
   color: var(--wine);
 }
 
+/* Unnamed links on screen read "Quý khách"; the printed card keeps the blank line for handwriting. */
+@media screen {
+  .fold-guest:empty::before,
+  .fold-cover-guest b:empty::before {
+    content: "Quý khách";
+  }
+}
+
 .fold-details .fold-caps {
   margin-top: 1em;
 }
