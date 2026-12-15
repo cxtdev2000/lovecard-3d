@@ -385,7 +385,7 @@ function gallery() {
 
 function bankCard(p: Person) {
   const b = p.bank;
-  const qr = `https://img.vietqr.io/image/${encodeURIComponent(b.name.replace(/\s+/g, ""))}-${encodeURIComponent(b.number)}-compact2.png?addInfo=${encodeURIComponent("Mung cuoi")}&accountName=${encodeURIComponent(b.owner)}`;
+  const qr = `https://img.vietqr.io/image/${b.bin}-${encodeURIComponent(b.number)}-compact2.png?addInfo=${encodeURIComponent("Mung cuoi")}&accountName=${encodeURIComponent(b.owner)}`;
   return `
   <div class="bank-card">
     <p class="bank-role">Mừng ${esc(p.role.toLowerCase())}</p>

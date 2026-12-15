@@ -19,7 +19,8 @@ export type Person = {
   bio: string;
   photo: string;
   phone?: string;
-  bank: { name: string; number: string; owner: string };
+  /** `bin` = NAPAS bank id used by the VietQR image (970407 Techcombank, 970422 MB). */
+  bank: { name: string; bin: string; number: string; owner: string };
 };
 
 export type WeddingEvent = {
@@ -58,7 +59,7 @@ export const wedding = {
     bio: "Người con trai luôn tin rằng hạnh phúc là được nắm tay một người thật lâu.",
     photo: "/photos/wedding-03",
     phone: "0348889995",
-    bank: { name: "Techcombank", number: "1312228888", owner: "CAN XUAN TUNG" },
+    bank: { name: "Techcombank", bin: "970407", number: "2011208386", owner: "CAN XUAN TUNG" },
   } satisfies Person,
 
   bride: {
@@ -69,7 +70,7 @@ export const wedding = {
     home: "An Đồng, Hải Phòng",
     bio: "Cô gái thích hoa, thích nắng và thích mỗi ngày được bình yên bên anh.",
     photo: "/photos/wedding-06",
-    bank: { name: "Techcombank", number: "1312228888", owner: "CAN XUAN TUNG" },
+    bank: { name: "MB Bank", bin: "970422", number: "1105200299999", owner: "TRAN THI PHUONG ANH" },
   } satisfies Person,
 
   events: [
