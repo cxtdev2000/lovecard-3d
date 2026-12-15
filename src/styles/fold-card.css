@@ -87,6 +87,48 @@
   border-color: transparent;
 }
 
+/*
+ * Phones: the card takes only the height the text leaves (~340px, ~295px compacted below), so the
+ * stack never spills into the bottom 84px that the scroll cue sits in.
+ */
+@media (max-width: 899px) and (orientation: portrait) {
+  .hero-fold {
+    --text-h: 340px;
+    --gap: 28px;
+    --pw: min(68vw, 330px, 40svh, (100svh - 20px - 84px - var(--gap) - var(--text-h)) / 1.4);
+  }
+  .hero-fold .fold-pin {
+    padding-top: calc(20px + env(safe-area-inset-top));
+    padding-bottom: 84px;
+  }
+  .hero-fold .hero-grid {
+    gap: var(--gap);
+  }
+}
+
+@media (max-width: 899px) and (orientation: portrait) and (max-height: 760px) {
+  .hero-fold {
+    --text-h: 295px;
+    --gap: 20px;
+  }
+  .hero-fold .hero-guest {
+    margin-bottom: 8px;
+  }
+  .hero-fold .hero-guest strong {
+    font-size: 30px;
+  }
+  .hero-fold .names {
+    margin: 6px 0 12px;
+    font-size: 40px;
+  }
+  .hero-fold .hero-date {
+    padding-block: 6px;
+  }
+  .hero-fold .lunar {
+    margin-top: 6px;
+  }
+}
+
 @media (min-width: 900px) {
   .hero-fold {
     --pw: min(400px, 54vh);
