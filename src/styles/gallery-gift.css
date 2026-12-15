@@ -134,7 +134,7 @@
   padding: 0;
   border: 0;
   background: none;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 
 .cf-dot::before {
@@ -457,7 +457,7 @@
   font-size: 14px;
   text-align: center;
   text-wrap: balance;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition:
     background-color 0.2s,
     color 0.2s,

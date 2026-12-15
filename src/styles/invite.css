@@ -107,7 +107,7 @@ body {
   color: var(--wine);
   font: inherit;
   font-size: 13px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: background 0.2s, border-color 0.2s;
 }
 
@@ -339,7 +339,7 @@ body {
   background: transparent;
   color: var(--muted);
   font-size: 20px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 
 .inv-del:hover {

@@ -2,6 +2,7 @@ import "./styles/main.css";
 import { initAutoScroll } from "./features/auto-scroll";
 import { initCalendar } from "./features/calendar";
 import { initCountdown } from "./features/countdown";
+import { initCursorTrail } from "./features/cursor-trail";
 import { initEnvelope } from "./features/envelope";
 import { initFlipCards } from "./features/flip-cards";
 import { initFoldCard } from "./features/fold-card";
@@ -56,6 +57,7 @@ async function boot() {
       initTilt();
       initThemePicker();
       initAutoScroll();
+      initCursorTrail();
     },
     { timeout: 1500 },
   );

@@ -1,0 +1,106 @@
+/*
+ * Heart cursor and rose scrollbar. Both are drawn by the OS/browser itself (no script, no extra
+ * layers), so they cost nothing even on weak PCs with onboard graphics. The cursor colours are
+ * fixed in the SVG (data URLs cannot read CSS variables); the white outline keeps it visible on
+ * both the paper and the wine sections.
+ */
+
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='-1 -1 26 26'%3E%3Cpath d='M12 21s-7.5-4.6-10-9.3C.4 8.5 2.3 4.5 6 4.5c2.2 0 3.6 1.3 4 2.2.4-.9 1.8-2.2 4-2.2 3.7 0 5.6 4 4 7.2C19.5 16.4 12 21 12 21z' fill='%23b75a6e' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")
+        12 12,
+      auto;
+  }
+
+  :root {
+    --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-2 -2 28 28'%3E%3Cpath d='M12 21s-7.5-4.6-10-9.3C.4 8.5 2.3 4.5 6 4.5c2.2 0 3.6 1.3 4 2.2.4-.9 1.8-2.2 4-2.2 3.7 0 5.6 4 4 7.2C19.5 16.4 12 21 12 21z' fill='%23e0566f' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M6.4 8.2c.5-1.3 1.6-1.9 2.6-1.8' fill='none' stroke='%23fff' stroke-width='1.4' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E")
+        16 16,
+      pointer;
+  }
+
+  a,
+  button,
+  label,
+  summary,
+  select,
+  [role="button"],
+  .cf-item {
+    cursor: var(--cursor-pointer);
+  }
+
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  textarea {
+    cursor: text;
+  }
+}
+
+/* WebKit/Blink: a rose thumb with a tiny heart, on a soft paper track. */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 48px;
+  border: 3px solid var(--ivory);
+  border-radius: 8px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-10-9.3C.4 8.5 2.3 4.5 6 4.5c2.2 0 3.6 1.3 4 2.2.4-.9 1.8-2.2 4-2.2 3.7 0 5.6 4 4 7.2C19.5 16.4 12 21 12 21z' fill='%23fff'/%3E%3C/svg%3E")
+      center / 6px no-repeat,
+    linear-gradient(var(--rose), var(--rose-deep));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--wine);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-10-9.3C.4 8.5 2.3 4.5 6 4.5c2.2 0 3.6 1.3 4 2.2.4-.9 1.8-2.2 4-2.2 3.7 0 5.6 4 4 7.2C19.5 16.4 12 21 12 21z' fill='%23fff'/%3E%3C/svg%3E"),
+    linear-gradient(var(--rose-deep), var(--wine));
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--ivory);
+}
+
+/* Firefox has no scrollbar pseudo-elements; colour it instead. Kept out of Blink, where setting
+   scrollbar-color would switch off the styled bar above. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--rose-deep) var(--ivory);
+  }
+}
+
+/* Heart trail behind the mouse (features/cursor-trail.ts). */
+.cursor-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  contain: strict;
+}
+
+.cursor-trail span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  color: var(--rose);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.cursor-trail span:nth-child(3n) {
+  color: var(--gold);
+}
+
+.cursor-trail svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
