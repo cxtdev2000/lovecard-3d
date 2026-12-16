@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /manage
+Disallow: /invite
+Disallow: /api/
+
+Sitemap: https://tungvaphuonganh.love/sitemap.xml

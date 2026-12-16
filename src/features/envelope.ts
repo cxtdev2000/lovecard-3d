@@ -35,6 +35,7 @@ export function initEnvelope(onOpen: () => void) {
   envelope.addEventListener("click", () => {
     if (opened) return;
     opened = true;
+    card.classList.add("ready");
     onOpen();
     sparkleBurst($(".env-seal", envelope));
     intro.classList.add("opening");

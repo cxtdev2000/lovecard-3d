@@ -28,10 +28,26 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Fonts load without blocking the first paint; text shows in the fallback font until they arrive. -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600&family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap&subset=vietnamese" onload="this.onload=null;this.rel='stylesheet'" />
+    <!-- Fonts are requested shortly after the largest paint: the envelope shows at once in the fallback
+         fonts and swaps when they arrive, so neither first paint nor its largest text waits on them. -->
+    <script>
+      (function () {
+        var done = false;
+        function load() {
+          if (done) return;
+          done = true;
+          var l = document.createElement("link");
+          l.rel = "stylesheet";
+          l.href = "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600&family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap&subset=vietnamese";
+          document.head.appendChild(l);
+        }
+        try {
+          new PerformanceObserver(function () { setTimeout(load, 300); }).observe({ type: "largest-contentful-paint", buffered: true });
+        } catch (e) {}
+        addEventListener("load", function () { setTimeout(load, 1000); });
+      })();
+    </script>
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600&family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap&subset=vietnamese" /></noscript>
-    <link rel="preload" as="image" href="__HERO_IMAGE__-sm.webp" imagesrcset="__HERO_IMAGE__-sm.webp 480w, __HERO_IMAGE__.webp 900w" imagesizes="(max-width: 900px) 78vw, 420px" fetchpriority="high" />
   </head>
   <body>
     <div id="app"></div>

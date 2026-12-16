@@ -81,8 +81,8 @@ export const sparkle = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12
  * Gives each path inside `[data-draw]` its own length (`--len`) and order (`--k`)
  * so CSS can draw the strokes one after another. Without this the art simply shows fully drawn.
  */
-export function measureDrawPaths() {
-  for (const svg of $$("[data-draw]")) {
+export function measureDrawPaths(root: ParentNode = document) {
+  for (const svg of $$("[data-draw]", root)) {
     $$<SVGPathElement>("path", svg).forEach((p, k) => {
       p.style.setProperty("--len", String(Math.ceil(p.getTotalLength()) + 1));
       p.style.setProperty("--k", String(k));

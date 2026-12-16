@@ -50,6 +50,13 @@ function derived(c: Palette): Record<string, string> {
   return vars;
 }
 
+/** Every theme custom property as an inline style string; the build bakes the default one into index.html. */
+export function themeStyle(id: ThemeId) {
+  const { colors } = themes[id];
+  const vars = { ...Object.fromEntries(Object.entries(cssVar).map(([k, v]) => [v, colors[k as keyof Palette]])), ...derived(colors) };
+  return Object.entries(vars).map(([k, v]) => `${k}:${v}`).join(";");
+}
+
 const listeners = new Set<(t: Theme) => void>();
 let current: ThemeId = wedding.theme;
 

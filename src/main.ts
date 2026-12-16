@@ -29,35 +29,46 @@ async function boot() {
   applyTierClass();
   bootTheme();
   render($("#app"));
-  measureDrawPaths();
+  measureDrawPaths($("#intro"));
 
   const music = initMusic();
   const petals = initPetals();
   initEnvelope(() => {
     music.start();
     petals.start();
+    // The card stays unrendered (content-visibility) behind the envelope, so the work that lays it
+    // out runs here, while the flap opens on the compositor, in small tasks that never block input.
+    const steps = [
+      () => {
+        measureDrawPaths();
+        initFoldCard();
+      },
+      initFlipCards,
+      initGallery,
+      initLoveThread,
+      initTilt,
+      initAutoScroll,
+      initCursorTrail,
+    ];
+    const run = () => {
+      steps.shift()?.();
+      if (steps.length) setTimeout(run, 0);
+    };
+    run();
   });
   initCountdown();
-  initFoldCard();
   initReveal();
   initPauseOffscreen();
 
-  // The envelope covers the card until the guest taps it, so the rest can wait until the first
-  // paint is done instead of competing with it.
+  // Nothing here needs the card laid out, and it can wait until the first paint is done.
   const idle = window.requestIdleCallback ?? ((fn: () => void) => window.setTimeout(fn, 200));
   idle(
     () => {
-      initFlipCards();
-      initGallery();
       initGift();
       initRsvp();
       initWishes();
       initCalendar();
-      initLoveThread();
-      initTilt();
       initThemePicker();
-      initAutoScroll();
-      initCursorTrail();
     },
     { timeout: 1500 },
   );

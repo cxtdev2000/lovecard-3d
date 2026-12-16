@@ -325,6 +325,11 @@
   isolation: isolate;
 }
 
+/* Behind the envelope the card is never seen: skip laying it out until the guest opens it. */
+.card:not(.ready) {
+  content-visibility: hidden;
+}
+
 /* Above the sections: they are stacking contexts (content-visibility) with their own backdrops, so a
    thread underneath would vanish behind the story lace and the gallery film. It only runs along the
    edges and through the gaps between sections, so it never crosses content. */

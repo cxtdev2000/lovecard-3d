@@ -3,7 +3,8 @@ import { wedding as w, type Person, type WeddingEvent } from "./config/wedding";
 import { buildGoogleCalendarUrl, prefersIcs } from "./features/calendar";
 import { dateParts, esc, photo } from "./lib/dom";
 import { getTier } from "./lib/perf";
-import { arches, dial, heart, medallion, rings, sparkle, sprig } from "./lib/ornaments";
+import { introMarkup, introSig, ornament } from "./intro-markup";
+import { arches, dial, heart, rings, sparkle, sprig } from "./lib/ornaments";
 
 
 const icon = {
@@ -25,7 +26,6 @@ const twinkles = (spots: [number, number, number, number][]) => `
     .map(([x, y, s, t]) => `<i style="--x:${x}%;--y:${y}%;--s:${s}px;--t:${t}s">${sparkle}</i>`)
     .join("")}</span>`;
 
-const ornament = (cls: string) => `<span class="orn ${cls}" data-draw aria-hidden="true">${sprig}</span>`;
 
 /** Wraps each letter for the staggered heading reveal; words stay unbreakable. */
 function splitLetters(text: string) {
@@ -46,31 +46,6 @@ const secHead = (eyebrow: string, title: string) => `
 
 /** Main date parts; set at render time, after settings from /manage are merged into the config. */
 let main = dateParts(w.date);
-
-function intro() {
-  return `
-  <div class="intro" id="intro">
-    <span class="medallion" data-draw aria-hidden="true">${medallion}</span>
-    ${ornament("orn-tl")}${ornament("orn-br")}
-    <div class="intro-inner">
-      <button class="envelope" id="envelope" type="button" aria-label="Mở thiệp cưới">
-        <span class="env-back"></span>
-        <span class="env-letter">
-          <span class="letter-inner">
-            <span class="script">Save the date</span>
-            <span class="letter-names">${esc(w.groom.name)} <em>&amp;</em> ${esc(w.bride.name)}</span>
-            <span class="letter-date">${main.day} · ${main.month} · ${main.year}</span>
-          </span>
-        </span>
-        <span class="env-pocket"></span>
-        <span class="env-flap"></span>
-        <span class="env-seal">${esc(w.initials)}</span>
-        <span class="env-to">Kính gửi<strong id="guest-name">Quý khách</strong></span>
-      </button>
-      <p class="intro-hint">Chạm để mở thiệp</p>
-    </div>
-  </div>`;
-}
 
 /** The original hero picture: layered arch photo with a rotating seal (lite/reduced tiers). */
 function photoStage() {
@@ -518,10 +493,14 @@ function overlays() {
 
 export function render(root: HTMLElement) {
   main = dateParts(w.date);
-  root.innerHTML = `
-    ${intro()}
+  const intro = introMarkup();
+  const page = `
     <main class="card" id="card" inert>
       ${hero()}${ribbons()}${events()}${countdown()}${letter()}${couple()}${story()}${gallery()}${gift()}${rsvp()}${footer()}
     </main>
     ${overlays()}`;
+  // The build bakes the envelope into index.html; keep it (and its running animations) unless
+  // settings from /manage changed what it shows.
+  if (root.dataset.intro === introSig(intro) && root.querySelector("#intro")) root.insertAdjacentHTML("beforeend", page);
+  else root.innerHTML = intro + page;
 }
