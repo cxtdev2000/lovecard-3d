@@ -4,7 +4,7 @@ import { buildGoogleCalendarUrl, prefersIcs } from "./features/calendar";
 import { dateParts, esc, photo } from "./lib/dom";
 import { getTier } from "./lib/perf";
 import { introMarkup, introSig, ornament } from "./intro-markup";
-import { arches, dial, heart, rings, sparkle, sprig } from "./lib/ornaments";
+import { arches, corner, dial, heart, rings, sparkle, sprig } from "./lib/ornaments";
 
 
 const icon = {
@@ -99,6 +99,10 @@ function foldStage() {
     ? `<div class="fold-families">${family("Nhà trai", w.groom)}<span class="fold-hy">囍</span>${family("Nhà gái", w.bride)}</div>`
     : "";
   const shade = `<i class="fold-shade"></i>`;
+  const corners = ["tl", "tr", "bl", "br"].map((c) => `<span class="fold-corner ${c}">${corner}</span>`).join("");
+  // Photo-booth hashtag from the couple's names without accents, e.g. #XuanTungPhuongAnh.
+  const hashtag = `#${(w.groom.name + w.bride.name).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").replace(/\s+/g, "")}`;
+  const lantern = (side: string) => `<span class="fold-lantern ${side}"><i><b>囍</b></i></span>`;
   return `
       <div class="hero-stage" role="img" aria-label="${esc(`Thiệp cưới ${w.groom.name} và ${w.bride.name}, ${main.day}.${main.month}.${main.year}`)}">
         <div class="hero-float"><div class="fold-move">
@@ -106,6 +110,8 @@ function foldStage() {
           <div class="fold-sway"><div class="fold-card" aria-hidden="true">
             <div class="fold-panel fold-b">
               <div class="face fold-main${hasFamilies ? " has-families" : ""}">
+                <span class="fold-hy-mark">囍</span>
+                ${corners}
                 ${families}
                 ${hasFamilies ? "" : `<span class="fold-mono">${esc(w.initials)}</span>`}
                 <p class="script">Trân trọng báo tin</p>
@@ -119,6 +125,8 @@ function foldStage() {
             </div>
             <div class="fold-panel fold-c">
               <div class="face fold-details">
+                ${corners}
+                <span class="fold-crest">${sprig}<b>囍</b>${sprig}</span>
                 <p class="script">Trân trọng kính mời</p>
                 <p class="fold-guest" data-guest></p>
                 <p class="fold-small">tới dự bữa tiệc chung vui cùng gia đình chúng tôi</p>
@@ -128,6 +136,7 @@ function foldStage() {
                 <p class="fold-venue">${esc(party.place)}<small>${esc(party.address)}</small></p>
                 ${monthGrid()}
                 <p class="fold-small fold-thanks">Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi</p>
+                <span class="fold-wax">${esc(w.initials)}</span>
                 ${shade}
               </div>
               <div class="face face-back fold-photo">
@@ -140,9 +149,11 @@ function foldStage() {
               <div class="face fold-frame fold-booth">
                 <span class="fold-window"></span>
                 <span class="fold-finder"></span>
+                ${corners}${lantern("l")}${lantern("r")}
                 <p class="fold-caps"><i></i>Photo booth</p>
                 <p class="script">Trăm năm tình viên mãn</p>
                 <p class="fold-small">Bạc đầu nghĩa phu thê</p>
+                <p class="fold-tag">${esc(hashtag)}</p>
                 ${shade}
               </div>
               <div class="face face-back fold-frame fold-cover">

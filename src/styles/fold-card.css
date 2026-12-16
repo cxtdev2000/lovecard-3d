@@ -373,6 +373,93 @@
   color: var(--wine);
 }
 
+.fold-tag {
+  margin-top: 0.5em !important;
+  font-family: var(--f-serif);
+  font-size: 0.78em;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+/* Two red 囍 lanterns hanging over the booth window, swaying out of step. */
+.fold-lantern {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  width: 2.3em;
+  height: 7.6em;
+  font-size: 1.35em;
+  transform-origin: 50% 0;
+}
+
+.fold-lantern.l {
+  left: 0.55em;
+}
+
+.fold-lantern.r {
+  right: 0.55em;
+}
+
+.card.shown .fold-lantern {
+  animation: lantern 3.6s ease-in-out infinite alternate;
+}
+
+.card.shown .fold-lantern.r {
+  animation-delay: -1.8s;
+}
+
+.fold-lantern::before,
+.fold-lantern::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  background: var(--gold);
+}
+
+.fold-lantern::before {
+  top: 0;
+  height: 2.3em;
+}
+
+/* Tassel */
+.fold-lantern::after {
+  top: 5.6em;
+  width: 0.5em;
+  height: 2em;
+  margin-left: -0.25em;
+  border-radius: 0 0 0.25em 0.25em;
+  background:
+    linear-gradient(90deg, transparent 45%, var(--gold) 45% 55%, transparent 55%) top / 100% 0.6em no-repeat,
+    linear-gradient(var(--rose-deep), var(--wine)) bottom / 100% 1.4em no-repeat;
+}
+
+.fold-lantern i {
+  position: absolute;
+  top: 2.2em;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2.3em;
+  height: 3.4em;
+  border-radius: 46% / 50%;
+  font-style: normal;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 0.5em, rgba(var(--wine-dark-rgb), 0.18) 0.5em calc(0.5em + 1px)),
+    radial-gradient(ellipse at 40% 35%, var(--rose), var(--rose-deep) 60%, var(--wine));
+  box-shadow:
+    0 -0.22em 0 -0.05em var(--gold),
+    0 0.22em 0 -0.05em var(--gold),
+    0 0.3em 0.8em -0.2em rgba(var(--rose-rgb), 0.7);
+}
+
+.fold-lantern b {
+  font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: 1.15em;
+  font-weight: 400;
+  color: var(--gold-light);
+}
+
 /* ---------- C outside: the photo seen through the window ---------- */
 
 .fold-photo {
@@ -595,22 +682,87 @@
   color: var(--muted);
 }
 
-/* 囍 seal between the two families. */
+/* 囍 seal between the two families: a red stamp with a gold-foil glyph and a double gold ring. */
 .fold-hy {
   display: grid;
   place-items: center;
   align-self: center;
-  width: 2.4em;
-  height: 2.4em;
-  border: 1px solid var(--gold);
+  width: 2.3em;
+  height: 2.3em;
+  border: 1px solid var(--gold-light);
   border-radius: 50%;
   font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
-  font-size: 1.15em;
+  font-size: 2.05em;
   line-height: 1;
-  color: var(--rose-deep);
+  color: var(--gold-light);
+  text-shadow: 0 0.04em 0 rgba(var(--wine-dark-rgb), 0.6);
+  background: radial-gradient(circle at 38% 32%, var(--rose), var(--rose-deep) 58%, var(--wine));
   box-shadow:
-    0 0 0 0.22em var(--paper),
-    0 0 0 calc(0.22em + 1px) rgba(var(--gold-rgb), 0.5);
+    inset 0 0 0 0.1em var(--rose-deep),
+    inset 0 0 0 calc(0.1em + 1px) rgba(var(--gold-light-rgb), 0.7),
+    0 0 0 0.12em var(--paper),
+    0 0 0 calc(0.12em + 1px) var(--gold),
+    0 0.2em 0.45em -0.1em rgba(var(--wine-rgb), 0.45);
+}
+
+/* Inside faces stack their print over a paper texture drawn below it. */
+.fold-main,
+.fold-details {
+  isolation: isolate;
+}
+
+/* Large 囍 watermarked into the paper behind the announcement. */
+.fold-hy-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: 21em;
+  line-height: 1;
+  color: rgba(var(--gold-rgb), 0.07);
+  transform: translate(-50%, -46%);
+  pointer-events: none;
+}
+
+/* Laser-cut corners at the inner frames. */
+.fold-corner {
+  position: absolute;
+  z-index: 1;
+  width: 3.6em;
+  height: 3.6em;
+  color: var(--gold);
+  pointer-events: none;
+}
+
+.fold-corner svg {
+  display: block;
+  fill: none;
+  width: 100%;
+  height: 100%;
+}
+
+.fold-corner.tl {
+  top: 0.45em;
+  left: 0.45em;
+}
+
+.fold-corner.tr {
+  top: 0.45em;
+  right: 0.45em;
+  transform: scaleX(-1);
+}
+
+.fold-corner.bl {
+  bottom: 0.45em;
+  left: 0.45em;
+  transform: scaleY(-1);
+}
+
+.fold-corner.br {
+  right: 0.45em;
+  bottom: 0.45em;
+  transform: scale(-1);
 }
 
 /* ---------- C inside: the invitation to this guest ---------- */
@@ -619,6 +771,99 @@
   justify-content: center;
   gap: 0.3em;
   padding: 2.4em 2.6em;
+}
+
+/* Cloud scrolls (vân mây) pressed faintly into the paper, strongest at the top and bottom. */
+.fold-details::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gold);
+  opacity: 0.11;
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='40' viewBox='0 0 48 40' fill='none' stroke='%23000' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M4 16a6 6 0 0 1 12 0a4 4 0 0 1-8 0M16 16h8a5 5 0 0 1 10 0a3.5 3.5 0 0 1-7 0M28 36a6 6 0 0 1 12 0a4 4 0 0 1-8 0M40 36h8M0 36h4a5 5 0 0 1 10 0a3.5 3.5 0 0 1-7 0'/%3E%3C/svg%3E")
+      0 0 / 3.4em auto,
+    linear-gradient(#000, transparent 26%, transparent 74%, #000);
+  -webkit-mask-composite: source-in;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='40' viewBox='0 0 48 40' fill='none' stroke='%23000' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M4 16a6 6 0 0 1 12 0a4 4 0 0 1-8 0M16 16h8a5 5 0 0 1 10 0a3.5 3.5 0 0 1-7 0M28 36a6 6 0 0 1 12 0a4 4 0 0 1-8 0M40 36h8M0 36h4a5 5 0 0 1 10 0a3.5 3.5 0 0 1-7 0'/%3E%3C/svg%3E")
+      0 0 / 3.4em auto,
+    linear-gradient(#000, transparent 26%, transparent 74%, #000);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+/* Same printed double frame as the announcement. */
+.fold-details::after {
+  content: "";
+  position: absolute;
+  inset: 0.8em;
+  border: 1px solid rgba(var(--gold-rgb), 0.55);
+  border-radius: 0.2em;
+  box-shadow: inset 0 0 0 0.3em var(--paper), inset 0 0 0 calc(0.3em + 1px) rgba(var(--gold-rgb), 0.3);
+  pointer-events: none;
+}
+
+/* Header ornament: two sprigs growing out of a small 囍. */
+.fold-crest {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-bottom: 0.2em;
+  color: var(--gold);
+}
+
+.fold-crest svg {
+  fill: none;
+  width: 3.2em;
+  height: 3.2em;
+  transform: rotate(-45deg) scaleY(-1);
+}
+
+.fold-crest svg + b + svg,
+.fold-crest b + svg {
+  transform: rotate(45deg) scale(-1, -1);
+}
+
+.fold-crest b {
+  font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: 1.5em;
+  font-weight: 400;
+  color: var(--rose-deep);
+}
+
+/* Wax seal pressed over the bottom-right corner of the frame. */
+.fold-wax {
+  position: absolute;
+  right: 1.5em;
+  bottom: 1.6em;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 4.4em;
+  height: 4.4em;
+  border-radius: 47% 53% 50% 48% / 52% 46% 54% 48%;
+  font-family: var(--f-serif);
+  font-size: 0.95em;
+  font-style: italic;
+  white-space: nowrap;
+  color: var(--gold-light);
+  text-shadow: 0 -0.05em 0 rgba(var(--wine-dark-rgb), 0.7);
+  background: radial-gradient(circle at 36% 30%, var(--rose), var(--rose-deep) 52%, var(--wine-dark));
+  box-shadow:
+    inset 0.12em 0.16em 0.25em rgba(255, 255, 255, 0.28),
+    inset -0.15em -0.2em 0.3em rgba(var(--wine-dark-rgb), 0.5),
+    0 0.25em 0.5em -0.1em rgba(var(--wine-rgb), 0.5);
+  transform: rotate(-12deg);
+}
+
+.fold-wax::before {
+  content: "";
+  position: absolute;
+  inset: 0.5em;
+  border: 1px dashed rgba(var(--gold-light-rgb), 0.65);
+  border-radius: 50%;
 }
 
 .fold-guest {
@@ -734,6 +979,14 @@
   }
   50% {
     transform: rotateX(-2deg) rotateY(6deg);
+  }
+}
+@keyframes lantern {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
   }
 }
 @keyframes rec {

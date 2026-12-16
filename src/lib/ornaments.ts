@@ -74,6 +74,17 @@ export const arches = `
   <path d="M150 20V4M150 4l-4 6M150 4l4 6"/>
 </svg>`;
 
+/** Laser-cut corner for the invitation's inner frames, drawn for the top-left corner. */
+export const corner = `
+<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 62V14Q3 3 14 3H62"/>
+  <path d="M9 40V18Q9 9 18 9H40"/>
+  <path d="M11 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/>
+  <path d="M24 9Q30 2 39 4Q33 11 24 9z"/>
+  <path d="M9 24Q2 30 4 39Q11 33 9 24z"/>
+  <path d="M46 9l3-3 3 3-3 3zM9 46l3 3-3 3-3-3z"/>
+</svg>`;
+
 /** Four-point star used for twinkles and the envelope burst (filled). */
 export const sparkle = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg>`;
 
