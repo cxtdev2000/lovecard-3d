@@ -3,12 +3,12 @@
  * then screenshot the viewport. Usage: scripts/print-card.sh (writes PNGs at 300 dpi).
  * window.__printSide = "inside" | "outside" | "dieline" picks the spread; the die line (arch
  * window cut, panel folds) is drawn on the outside layout, seen from the cover side.
- * Sheet: three 127 × 178 mm panels (500 × 700 CSS px at DPR 3) plus 3 mm bleed (12 px).
+ * Sheet: three 500 × 700 CSS px panels plus a bleed of window.__printBleed px (print-card.sh sizes it to 3 mm).
  */
 (async () => {
   const side = window.__printSide || "inside";
   const PW = 500;
-  const BLEED = 12;
+  const BLEED = window.__printBleed || 12;
   document.getElementById("print-sheet")?.remove();
 
   const css = document.createElement("style");
