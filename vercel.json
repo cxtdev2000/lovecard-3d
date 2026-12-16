@@ -17,6 +17,6 @@
     { "source": "/m/:name", "destination": "/api/invite?to=:name" },
     { "source": "/invite", "destination": "/invite.html" },
     { "source": "/manage", "destination": "/manage.html" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|\\.well-known/).*)", "destination": "/index.html" }
   ]
 }
