@@ -35,7 +35,9 @@
     #print-sheet .fold-shade { display: none; }
     #print-sheet .fold-cover::after { display: none; }
     #print-sheet .fold-cover .fold-window { box-shadow: 0 0 0 40em var(--paper); }
-    #print-sheet .fold-guest:empty::before, #print-sheet .fold-cover-guest b:empty::before { content: none; }
+    /* Printed cards get one handwritten guest line, on the cover; the inside line is dropped. */
+    #print-sheet .fold-guest { display: none; }
+    #print-sheet .fold-cover-guest b:empty::before { content: none; }
     #print-sheet .fold-back { justify-content: center; gap: 0.6em; }
     #print-sheet .fold-back-hy { font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif; font-size: 6em;
       line-height: 1; color: var(--rose-deep); margin-bottom: 0.15em; }
