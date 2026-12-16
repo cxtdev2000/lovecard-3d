@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 # Exports the fold card as print-ready 300 dpi PNGs + a 2-page PDF (needs the dev server on :5199).
-# Usage: scripts/print-card.sh [out-dir] [panel-width-mm]   (default 105 mm → folded 105 × 147 mm)
+# Usage: scripts/print-card.sh [out-dir] [panel-width-mm] [bleed-mm]
+#   defaults 127 mm (folded 127 × 177.8 mm, flat 381 × 177.8 mm) and 0 mm bleed.
 # The card is drawn with 500 CSS px panels, then resampled so one panel is exactly panel-width-mm
-# at 300 dpi, with a 3 mm bleed on every edge.
+# at 300 dpi, plus bleed-mm on every edge.
 set -euo pipefail
 out="${1:-print-out}"
-mm="${2:-105}"
+mm="${2:-127}"
+bl="${3:-0}"
 mkdir -p "$out"
 here="$(cd "$(dirname "$0")" && pwd)"
-bleed=$(python3 -c "print(round(3 / $mm * 500))")
-read -r w h < <(python3 -c "print(round(($mm*3+6)/25.4*300), round(($mm*1.4+6)/25.4*300))")
+bleed=$(python3 -c "print(round($bl / $mm * 500))")
+read -r w h < <(python3 -c "print(round(($mm*3+2*$bl)/25.4*300), round(($mm*1.4+2*$bl)/25.4*300))")
 s=(--session lc3d-print)
 agent-browser "${s[@]}" set viewport $((1500 + 2 * bleed)) $((700 + 2 * bleed)) 3
 agent-browser "${s[@]}" open "http://localhost:5199/"

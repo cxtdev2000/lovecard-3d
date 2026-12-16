@@ -8,7 +8,7 @@
 (async () => {
   const side = window.__printSide || "inside";
   const PW = 500;
-  const BLEED = window.__printBleed || 12;
+  const BLEED = window.__printBleed ?? 12;
   document.getElementById("print-sheet")?.remove();
 
   const css = document.createElement("style");
