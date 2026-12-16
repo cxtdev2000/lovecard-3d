@@ -381,85 +381,6 @@
   color: var(--gold);
 }
 
-/* Two red 囍 lanterns hanging over the booth window, swaying out of step. */
-.fold-lantern {
-  position: absolute;
-  top: 0;
-  z-index: 2;
-  width: 2.3em;
-  height: 7.6em;
-  font-size: 1.35em;
-  transform-origin: 50% 0;
-}
-
-.fold-lantern.l {
-  left: 0.55em;
-}
-
-.fold-lantern.r {
-  right: 0.55em;
-}
-
-.card.shown .fold-lantern {
-  animation: lantern 3.6s ease-in-out infinite alternate;
-}
-
-.card.shown .fold-lantern.r {
-  animation-delay: -1.8s;
-}
-
-.fold-lantern::before,
-.fold-lantern::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  width: 1px;
-  background: var(--gold);
-}
-
-.fold-lantern::before {
-  top: 0;
-  height: 2.3em;
-}
-
-/* Tassel */
-.fold-lantern::after {
-  top: 5.6em;
-  width: 0.5em;
-  height: 2em;
-  margin-left: -0.25em;
-  border-radius: 0 0 0.25em 0.25em;
-  background:
-    linear-gradient(90deg, transparent 45%, var(--gold) 45% 55%, transparent 55%) top / 100% 0.6em no-repeat,
-    linear-gradient(var(--rose-deep), var(--wine)) bottom / 100% 1.4em no-repeat;
-}
-
-.fold-lantern i {
-  position: absolute;
-  top: 2.2em;
-  left: 0;
-  display: grid;
-  place-items: center;
-  width: 2.3em;
-  height: 3.4em;
-  border-radius: 46% / 50%;
-  font-style: normal;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 0.5em, rgba(var(--wine-dark-rgb), 0.18) 0.5em calc(0.5em + 1px)),
-    radial-gradient(ellipse at 40% 35%, var(--rose), var(--rose-deep) 60%, var(--wine));
-  box-shadow:
-    0 -0.22em 0 -0.05em var(--gold),
-    0 0.22em 0 -0.05em var(--gold),
-    0 0.3em 0.8em -0.2em rgba(var(--rose-rgb), 0.7);
-}
-
-.fold-lantern b {
-  font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
-  font-size: 1.15em;
-  font-weight: 400;
-  color: var(--gold-light);
-}
-
 /* ---------- C outside: the photo seen through the window ---------- */
 
 .fold-photo {
@@ -833,39 +754,6 @@
   color: var(--rose-deep);
 }
 
-/* Wax seal pressed over the bottom-right corner of the frame. */
-.fold-wax {
-  position: absolute;
-  right: 1.5em;
-  bottom: 1.6em;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 4.4em;
-  height: 4.4em;
-  border-radius: 47% 53% 50% 48% / 52% 46% 54% 48%;
-  font-family: var(--f-serif);
-  font-size: 0.95em;
-  font-style: italic;
-  white-space: nowrap;
-  color: var(--gold-light);
-  text-shadow: 0 -0.05em 0 rgba(var(--wine-dark-rgb), 0.7);
-  background: radial-gradient(circle at 36% 30%, var(--rose), var(--rose-deep) 52%, var(--wine-dark));
-  box-shadow:
-    inset 0.12em 0.16em 0.25em rgba(255, 255, 255, 0.28),
-    inset -0.15em -0.2em 0.3em rgba(var(--wine-dark-rgb), 0.5),
-    0 0.25em 0.5em -0.1em rgba(var(--wine-rgb), 0.5);
-  transform: rotate(-12deg);
-}
-
-.fold-wax::before {
-  content: "";
-  position: absolute;
-  inset: 0.5em;
-  border: 1px dashed rgba(var(--gold-light-rgb), 0.65);
-  border-radius: 50%;
-}
-
 .fold-guest {
   width: 84%;
   min-height: 1.5em;
@@ -979,14 +867,6 @@
   }
   50% {
     transform: rotateX(-2deg) rotateY(6deg);
-  }
-}
-@keyframes lantern {
-  from {
-    transform: rotate(-5deg);
-  }
-  to {
-    transform: rotate(5deg);
   }
 }
 @keyframes rec {

@@ -102,7 +102,6 @@ function foldStage() {
   const corners = ["tl", "tr", "bl", "br"].map((c) => `<span class="fold-corner ${c}">${corner}</span>`).join("");
   // Photo-booth hashtag from the couple's names without accents, e.g. #XuanTungPhuongAnh.
   const hashtag = `#${(w.groom.name + w.bride.name).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").replace(/\s+/g, "")}`;
-  const lantern = (side: string) => `<span class="fold-lantern ${side}"><i><b>囍</b></i></span>`;
   return `
       <div class="hero-stage" role="img" aria-label="${esc(`Thiệp cưới ${w.groom.name} và ${w.bride.name}, ${main.day}.${main.month}.${main.year}`)}">
         <div class="hero-float"><div class="fold-move">
@@ -136,7 +135,6 @@ function foldStage() {
                 <p class="fold-venue">${esc(party.place)}<small>${esc(party.address)}</small></p>
                 ${monthGrid()}
                 <p class="fold-small fold-thanks">Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi</p>
-                <span class="fold-wax">${esc(w.initials)}</span>
                 ${shade}
               </div>
               <div class="face face-back fold-photo">
@@ -149,7 +147,7 @@ function foldStage() {
               <div class="face fold-frame fold-booth">
                 <span class="fold-window"></span>
                 <span class="fold-finder"></span>
-                ${corners}${lantern("l")}${lantern("r")}
+                ${corners}
                 <p class="fold-caps"><i></i>Photo booth</p>
                 <p class="script">Trăm năm tình viên mãn</p>
                 <p class="fold-small">Bạc đầu nghĩa phu thê</p>
