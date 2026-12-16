@@ -37,7 +37,8 @@
     #print-sheet .fold-cover .fold-window { box-shadow: 0 0 0 40em var(--paper); }
     #print-sheet .fold-guest:empty::before, #print-sheet .fold-cover-guest b:empty::before { content: none; }
     #print-sheet .fold-back { justify-content: center; gap: 0.6em; }
-    #print-sheet .fold-back .fold-hy { margin-bottom: 0.6em; }
+    #print-sheet .fold-back-hy { font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif; font-size: 6em;
+      line-height: 1; color: var(--rose-deep); margin-bottom: 0.15em; }
     #print-sheet .fold-back .script { font-size: 2em; color: var(--wine); }
     #print-sheet .fold-back .fold-url { margin-top: 1.4em; font-family: var(--f-serif); font-size: 0.8em;
       letter-spacing: 0.12em; color: var(--gold); }
@@ -63,7 +64,7 @@
     const corners = [...document.querySelectorAll(".fold-main > .fold-corner")].map((c) => c.outerHTML).join("");
     const names = document.querySelector(".fold-cover .script").innerHTML;
     const date = document.querySelector(".fold-cover-date").textContent;
-    el.innerHTML = `${corners}<span class="fold-hy">囍</span><p class="script">${names}</p>
+    el.innerHTML = `${corners}<span class="fold-back-hy">囍</span><p class="script">${names}</p>
       <p class="fold-cover-date">${date}</p><p class="fold-url">tungvaphuonganh.love</p>`;
     return el;
   };
