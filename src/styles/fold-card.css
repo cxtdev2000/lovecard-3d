@@ -603,13 +603,21 @@
   color: var(--muted);
 }
 
-/* Plain 囍 glyph between the two families. */
+/* 囍 between the two families: a plain glyph inside a thin gold double ring, no fill. */
 .fold-hy {
+  display: grid;
+  place-items: center;
   align-self: center;
+  width: 2.2em;
+  height: 2.2em;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
   font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
-  font-size: 2.6em;
+  font-size: 2.05em;
   line-height: 1;
   color: var(--rose-deep);
+  outline: 1px solid var(--gold-soft);
+  outline-offset: -0.14em;
 }
 
 /* Inside faces stack their print over a paper texture drawn below it. */
