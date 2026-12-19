@@ -66,7 +66,6 @@ function note(w: PublicWish, fresh = false) {
 function render(freshId?: string) {
   const root = $("#wishes");
   const wall = $("[data-wall]", root);
-  $("[data-wish-count]", root).textContent = String(wishes.length);
   const toggle = $<HTMLButtonElement>("[data-wish-toggle]", root);
   const marquee = wishes.length >= MARQUEE_MIN && !expanded && getTier() !== "reduced";
   toggle.hidden = wishes.length < MARQUEE_MIN;

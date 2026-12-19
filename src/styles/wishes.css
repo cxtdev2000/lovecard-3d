@@ -36,27 +36,6 @@
   color: var(--wine);
 }
 
-.wish-count {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--blush);
-  color: var(--wine);
-  font-size: 14px;
-}
-
-.wish-count svg {
-  width: 14px;
-  height: 14px;
-  fill: var(--rose-deep);
-}
-
-.wish-count b {
-  font-weight: 600;
-}
-
 /* ---------- Wall layouts ---------- */
 
 .wish-wall {

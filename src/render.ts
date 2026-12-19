@@ -438,7 +438,6 @@ function rsvp() {
       <header class="wishes-head" data-reveal>
         <p class="script">Sổ lưu bút</p>
         <h3>Lời chúc gửi đến đôi mình</h3>
-        <span class="wish-count">${heart}<b data-wish-count>0</b> lời chúc</span>
       </header>
       <div class="wish-wall is-empty" data-wall aria-live="polite">
         <p class="wish-empty">Đang mở sổ lưu bút…</p>
